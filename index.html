@@ -249,6 +249,18 @@ footer{background:#eaf0eb;border-color:#d8e3dd;color:#59706c}
 .instrument-card .inst-caption{margin-top:7px}
 @media(max-width:510px){.instrument-card{min-height:285px}.instrument-dial{max-width:195px}.dial-number{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.instrument-dial .gauge-needle,.instrument-dial .gauge-progress{transition:none}}
+
+.lamma-tag{font-size:11px;letter-spacing:.7px;font-weight:850;color:#186d68;background:#e8f4ee;padding:10px 14px;border:1px solid #cfe7d9;border-radius:20px;white-space:nowrap}
+.forecast-info{padding:10px 14px;border-radius:10px;background:#edf5f1;color:#4c746d;border:1px solid #dcebe3;font-size:12px;margin-bottom:16px}
+.forecast-day-pro{border:1px solid #dbe5e0;background:linear-gradient(160deg,#fff,#f8fbf8);padding:19px 10px 18px;display:flex;flex-direction:column;align-items:center;gap:7px;min-height:242px}
+.forecast-day-pro .forecast-date{font-size:13px;font-weight:800;color:#2d504b;text-transform:capitalize}
+.forecast-day-pro .forecast-icon{font-size:42px;line-height:1.25;margin:6px 0}
+.forecast-description{font-size:12px;color:#57706a;min-height:35px;display:grid;place-items:center;line-height:1.3}
+.forecast-temps{display:flex;align-items:baseline;gap:10px;margin:3px 0;font-variant-numeric:tabular-nums}
+.forecast-temps strong{font-size:25px;color:#bd7047}
+.forecast-temps span{font-size:20px;color:#53849b}
+.forecast-day-pro .forecast-rain{font-size:11px;line-height:1.4;margin-top:auto;padding-top:5px}
+@media(max-width:520px){.forecast-day-pro{min-height:220px}.lamma-tag{font-size:10px}}
 </style></head>
 <body><header><div class="wrap nav"><a href="/" class="brand"><span class="brand-icon" aria-hidden="true">✦</span> Meteo<span>Bientina</span><small>OSSERVATORIO LOCALE</small></a><nav aria-label="Navigazione principale"><a href="#diretta">Dati live</a><a href="#grafici">Grafici</a><a href="#previsioni">Previsioni</a><a href="#webcam">Webcam</a><a href="#allerte">Allerte</a></nav><a class="header-live" href="#diretta"><span class="live-pulse"></span> Stazione IBIENT6</a></div></header>
 <main class="wrap">
@@ -371,7 +383,7 @@ footer{background:#eaf0eb;border-color:#d8e3dd;color:#59706c}
 <div class="card"><div class="metric-label">💧 Umidità minima / massima</div><div class="stat-value" id="stat-humidity">—</div></div>
 <div class="card"><div class="metric-label">🌪️ Raffica più alta rilevata</div><div class="stat-value" id="stat-gust">—</div></div>
 </div><p class="stats-note" id="stats-note">Le statistiche saranno disponibili con i nuovi rilevamenti.</p></section>
-<section id="previsioni"><h2>🌤️ Previsioni per Bientina</h2><p class="section-sub">Previsioni dei prossimi 5 giorni del modello Open-Meteo: non sono misurazioni della stazione IBIENT6.</p><div id="forecast-status" class="foot" role="status">Caricamento previsioni…</div><div class="forecast-grid" id="forecast-grid"></div><p class="foot" style="margin-top:14px">Fonte: <a style="color:var(--cyan)" href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> · Previsioni indicative, soggette a variazioni.</p></section>
+<section id="previsioni"><div class="section-heading"><div><div class="section-kicker">03 / METEO REGIONALE</div><h2>Previsioni per Bientina</h2><p class="section-sub">Previsioni comunali, separate dalle osservazioni reali della stazione IBIENT6.</p></div><span class="lamma-tag" id="forecast-source-chip">LaMMA · Toscana</span></div><div id="forecast-status" class="forecast-info" role="status">Caricamento previsioni…</div><div class="forecast-grid" id="forecast-grid"></div><p class="foot" id="forecast-attribution" style="margin-top:14px">Fonte: Consorzio LaMMA · Open Data CC BY, elaborazione MeteoBientina.</p></section>
 <section id="webcam"><h2>📷 Webcam dei dintorni</h2><p class="section-sub">Immagini visibili subito, con anteprime uniformi. Clicca per aprire la webcam originale.</p>
 <div class="webcam-grid">
 <article class="webcam-card"><div class="icon">🏙️</div><h3>Pontedera</h3><p class="foot">Webcam cittadina · Mercato Pontedera</p>
@@ -480,22 +492,91 @@ function statistics(history){
 }
 // Previsioni: Open-Meteo, non servono chiavi API.
 const weatherName=c=>{if(c===0)return ['☀️','Sereno'];if(c<=3)return ['⛅','Nuvoloso variabile'];if(c===45||c===48)return ['🌫️','Nebbia'];if(c>=51&&c<=67)return ['🌦️','Pioggia debole'];if(c>=71&&c<=77)return ['❄️','Neve'];if(c>=80&&c<=82)return ['🌧️','Rovesci'];if(c>=95)return ['⛈️','Temporali'];return ['☁️','Coperto'];};
+
 const forecastURL='https://api.open-meteo.com/v1/forecast?latitude=43.71019&longitude=10.62032&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum&timezone=Europe%2FRome&forecast_days=5';
-fetch(forecastURL).then(r=>{if(!r.ok)throw Error('forecast');return r.json()}).then(data=>{
- const d=data.daily;if(!d||!Array.isArray(d.time))throw Error('forecast data');
- const grid=document.getElementById('forecast-grid');grid.replaceChildren();
- d.time.forEach((date,i)=>{
+const forecastGrid=document.getElementById('forecast-grid'),forecastStatus=document.getElementById('forecast-status'),forecastChip=document.getElementById('forecast-source-chip'),forecastCredit=document.getElementById('forecast-attribution');
+function lammaIcon(description){
+ const d=String(description||'').toLowerCase();
+ if(d.includes('tempor'))return '⛈️';
+ if(d.includes('neve'))return '🌨️';
+ if(d.includes('pioggia')||d.includes('rovesc'))return '🌧️';
+ if(d.includes('nebbia')||d.includes('foschia'))return '🌫️';
+ if(d.includes('coperto'))return '☁️';
+ if(d.includes('nuvol')||d.includes('variabil'))return '⛅';
+ if(d.includes('sereno')||d.includes('sole'))return '☀️';
+ return '🌤️';
+}
+function forecastCard(info){
+ const el=document.createElement('article');el.className='card forecast-day forecast-day-pro';
+ const date=document.createElement('div');date.className='forecast-date';date.textContent=info.day;
+ const icon=document.createElement('div');icon.className='forecast-icon';icon.textContent=info.icon;
+ const desc=document.createElement('div');desc.className='forecast-description';desc.textContent=info.description;
+ const temps=document.createElement('div');temps.className='forecast-temps';
+ const high=document.createElement('strong');high.textContent=info.high+'°';
+ const low=document.createElement('span');low.textContent=info.low+'°';temps.append(high,low);
+ const rain=document.createElement('div');rain.className='forecast-rain';rain.textContent=info.rain;
+ el.append(date,icon,desc,temps,rain);return el;
+}
+function xmlText(node,name){return node?.getElementsByTagName(name)[0]?.textContent?.trim()||'';}
+function parseLammaForecast(raw){
+ const xml=new DOMParser().parseFromString(raw,'application/xml');
+ if(xml.querySelector('parsererror')||xml.documentElement.tagName!=='dati'||xmlText(xml.documentElement,'comune').toLowerCase()!=='bientina')throw Error('XML LaMMA non valido');
+ const updated=xmlText(xml.documentElement,'aggiornamento');
+ const m=updated.match(/^(\d{2})\/(\d{2})\/(\d{4})\s+(\d{2}):(\d{2})$/);
+ if(!m)throw Error('Aggiornamento LaMMA mancante');
+ const base=Date.UTC(+m[3],+m[2]-1,+m[1],12);
+ const age=Date.now()-base;
+ if(age>60*3600000||age< -24*3600000)throw Error('Previsioni LaMMA datate');
+ const nodes=[...xml.getElementsByTagName('previsione')],cards=[];
+ for(let id=1;id<=5;id++){
+  const group=nodes.filter(n=>Number(n.getAttribute('idday'))===id);
+  const daily=group.find(n=>n.getAttribute('ora')==='giorno');
+  if(!daily)throw Error('Giornata LaMMA mancante');
+  const temps=[...daily.getElementsByTagName('temp')];
+  const lowNode=temps.find(n=>n.getAttribute('temp_type')==='min');
+  const highNode=temps.find(n=>n.getAttribute('temp_type')==='max');
+  if(!lowNode||!highNode)throw Error('Temperature LaMMA mancanti');
+  const low=Number(lowNode.textContent),high=Number(highNode.textContent);
+  if(!Number.isFinite(low)||!Number.isFinite(high))throw Error('Temperature LaMMA non numeriche');
+  const condition=[...daily.getElementsByTagName('simbolo')].find(n=>n.getAttribute('image_type')==='C');
+  const description=condition?.getAttribute('descr')||'Condizioni non disponibili';
+  const date=new Date(base+(id-1)*86400000);
+  const day=(daily.getAttribute('datadescr')||'')+' '+date.toLocaleDateString('it-IT',{timeZone:'UTC',day:'numeric',month:'short'});
+  const prob=group.filter(n=>n!==daily).map(n=>Number(xmlText(n,'prob_rain'))).filter(n=>Number.isFinite(n)&&n>=0&&n<=100);
+  const rain=prob.length?'☔ Prob. pioggia fino al '+Math.max(...prob)+'%':'Prob. pioggia: n/d';
+  cards.push({day,icon:lammaIcon(description),description,low,high,rain});
+ }
+ return {updated,cards};
+}
+async function loadLammaForecast(){
+ const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),3500);
+ try{
+  const res=await fetch('data/lamma-bientina.xml?ts='+Math.floor(Date.now()/3600000),{signal:controller.signal});
+  if(!res.ok)throw Error('XML LaMMA non disponibile');
+  const data=parseLammaForecast(await res.text());
+  forecastGrid.replaceChildren(...data.cards.map(forecastCard));
+  forecastStatus.textContent='Bollettino LaMMA per Bientina · '+data.updated+' · probabilità massima fra le fasce orarie previste.';
+  forecastChip.textContent='LaMMA · Toscana';
+  forecastCredit.innerHTML='Fonte: <a href="https://www.lamma.toscana.it/" target="_blank" rel="noopener">Consorzio LaMMA</a> · Open Data CC BY; rielaborazione grafica MeteoBientina. Per le allerte ufficiali consulta CFR Toscana.';
+ }finally{clearTimeout(timeout);}
+}
+async function loadOpenMeteoForecast(){
+ const res=await fetch(forecastURL);
+ if(!res.ok)throw Error('Open-Meteo non disponibile');
+ const d=(await res.json()).daily;
+ if(!d||!Array.isArray(d.time))throw Error('Dati previsionali incompleti');
+ const cards=d.time.slice(0,5).map((date,i)=>{
   const [icon,description]=weatherName(d.weather_code[i]);
-  const card=document.createElement('div');card.className='card forecast-day';
-  const dateEl=document.createElement('div');dateEl.className='forecast-date';dateEl.textContent=new Date(date+'T12:00:00').toLocaleDateString('it-IT',{weekday:'short',day:'numeric',month:'short'});
-  const iconEl=document.createElement('div');iconEl.className='forecast-icon';iconEl.textContent=icon;
-  const desc=document.createElement('div');desc.className='foot';desc.textContent=description;
-  const temp=document.createElement('div');temp.className='forecast-temp';temp.textContent=number(d.temperature_2m_max[i],0)+'° / '+number(d.temperature_2m_min[i],0)+'°';
-  const rain=document.createElement('div');rain.className='forecast-rain';rain.textContent='☔ '+number(d.precipitation_sum[i])+' mm';
-  card.append(dateEl,iconEl,desc,temp,rain);grid.append(card);
+  return forecastCard({day:new Date(date+'T12:00:00').toLocaleDateString('it-IT',{weekday:'short',day:'numeric',month:'short'}),icon,description,high:number(d.temperature_2m_max[i],0),low:number(d.temperature_2m_min[i],0),rain:'☔ '+number(d.precipitation_sum[i])+' mm previsti'});
  });
- document.getElementById('forecast-status').textContent='Previsioni aggiornate dal servizio Open-Meteo';
-}).catch(()=>{document.getElementById('forecast-status').textContent='Previsioni temporaneamente non disponibili. Riprova più tardi.';});
+ forecastGrid.replaceChildren(...cards);
+ forecastStatus.textContent='Previsioni Open-Meteo: fonte di riserva (dati LaMMA temporaneamente indisponibili o datati).';
+ forecastChip.textContent='Open-Meteo · riserva';
+ forecastCredit.innerHTML='Fonte di riserva: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> · Previsioni indicative, non sono misurazioni IBIENT6.';
+}
+loadLammaForecast().catch(()=>loadOpenMeteoForecast()).catch(()=>{
+ forecastGrid.replaceChildren();forecastStatus.textContent='Previsioni temporaneamente non disponibili.';forecastChip.textContent='Dati non disponibili';
+});
 // Meteo POP fornisce una pagina a dimensioni fisse: riduciamo l'intera
 // pagina dentro la card invece di mostrarne soltanto l'angolo superiore.
 function resizeSerra(){
