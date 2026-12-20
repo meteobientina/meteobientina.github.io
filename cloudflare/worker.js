@@ -1,13 +1,14 @@
 /**
  * MeteoBientina Cloudflare Worker
- * Schedule: every 5 minutes. Store at most 48h of observations in Workers KV.
+ * Schedule: every 5 minutes. Store 30 days of observations in Workers KV, compressing older samples to hourly snapshots.
  * Bind namespace as WEATHER_KV; set WU_API_KEY as an encrypted Secret.
  * No keys/tokens in public files.
  */
 
 const STATION = "IBIENT6";
 const STORE_KEY = "station:IBIENT6:rolling";
-const HISTORY_MS = 48 * 60 * 60 * 1000;
+const HISTORY_MS = 30 * 24 * 60 * 60 * 1000;
+const HIGH_RES_MS = 48 * 60 * 60 * 1000;
 const FIELDS = ["temp", "humidity", "pressure", "wind", "gust", "rain", "rainrate"];
 const ALLOW_ORIGIN = "https://meteobientina.github.io";
 
@@ -89,10 +90,25 @@ async function refresh(env) {
     }
   }
   byTime.set(current.time, { time: current.time, ...fields });
+  // Un campione ogni 5 minuti per le ultime 48 ore; poi circa uno/ora.
+  // Evita una risposta troppo grande dopo settimane di funzionamento.
+  const sortedPoints=Array.from(byTime.values()).sort((a,b)=>Date.parse(a.time)-Date.parse(b.time));
+  const hourly=new Map(),detailed=[];
+  for(const sample of sortedPoints){
+    const ts=Date.parse(sample.time);
+    if(ts>=Date.now()-HIGH_RES_MS){
+      detailed.push(sample);
+    }else{
+      const hour=Math.floor(ts/3600000);
+      // Conserva l'ultima misura osservata nell'ora.
+      hourly.set(hour,sample);
+    }
+  }
+  const compactHistory=[...hourly.values(),...detailed].sort((a,b)=>Date.parse(a.time)-Date.parse(b.time));
   const result = {
     station: STATION,
     current,
-    history: Array.from(byTime.values()).sort((a, b) => Date.parse(a.time) - Date.parse(b.time)),
+    history: compactHistory,
     collected_at: new Date().toISOString(),
     source: "Weather Underground via Cloudflare Workers"
   };
