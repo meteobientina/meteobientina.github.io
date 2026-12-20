@@ -1,13 +1,13 @@
 {
   "station": "IBIENT6",
   "current": {
-    "time": "2026-12-20T18:24:05Z",
-    "temp": 11.0,
+    "time": "2026-12-20T19:14:17Z",
+    "temp": 10.0,
     "humidity": 93.0,
     "pressure": 995.94,
     "wind": 0.0,
     "gust": 0.0,
-    "winddir": 101.0,
+    "winddir": 89.0,
     "rain": 3.56,
     "rainrate": 0.0
   },
@@ -735,6 +735,16 @@
     {
       "time": "2026-12-20T18:24:05Z",
       "temp": 11.0,
+      "humidity": 93.0,
+      "pressure": 995.94,
+      "wind": 0.0,
+      "gust": 0.0,
+      "rain": 3.56,
+      "rainrate": 0.0
+    },
+    {
+      "time": "2026-12-20T19:14:17Z",
+      "temp": 10.0,
       "humidity": 93.0,
       "pressure": 995.94,
       "wind": 0.0,
