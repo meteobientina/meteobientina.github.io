@@ -32,10 +32,10 @@ section{padding-top:48px}section h2{font-size:26px;letter-spacing:-.6px;margin:0
 .webcam-error{display:none;position:absolute;inset:0;align-items:center;justify-content:center;text-align:center;padding:16px;background:#102036;color:var(--muted);font-size:13px}
 .webcam-frame.is-error .webcam-error{display:flex}
 .linkcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.linkcard{display:block;transition:transform .15s}.linkcard:hover{transform:translateY(-3px);text-decoration:none}.linkcard .icon{font-size:31px}.linkcard h3{margin:12px 0 5px}.linkcard p{margin:0;color:var(--muted);font-size:14px}
-.notice{padding:18px 22px;border:1px solid var(--line);border-radius:16px;background:#142238;color:var(--muted)}.notice strong{color:white}
+.alert-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;align-items:center;margin-bottom:16px}.alert-zone{font-weight:750;color:var(--cyan)}.alert-maps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:17px 0}.alert-map{border:1px solid var(--line);border-radius:16px;padding:17px;background:#142238;text-align:center}.alert-map img{display:block;width:min(100%,420px);height:auto;margin:8px auto;background:#fff;border-radius:10px}.alert-map strong{font-size:15px}.alert-status{margin:12px 0;color:var(--muted)}.alert-legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--muted)}.legend-dot{width:12px;height:12px;border-radius:50%;display:inline-block;margin-right:5px;vertical-align:middle}.notice{padding:18px 22px;border:1px solid var(--line);border-radius:16px;background:#142238;color:var(--muted)}.notice strong{color:white}
 footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;padding:24px 0}
 @media(max-width:850px){.webcam-grid{grid-template-columns:1fr 1fr}.forecast-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.chart-grid{grid-template-columns:1fr}.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cols{grid-template-columns:1fr}.linkcards{grid-template-columns:1fr 1fr}}
-@media(max-width:520px){.webcam-grid{grid-template-columns:1fr}.forecast-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stats-grid{grid-template-columns:1fr 1fr}.stat-value{font-size:23px}.grid{grid-template-columns:1fr 1fr;gap:10px}.card{padding:17px;border-radius:15px}.card.primary{grid-column:span 2}.metric{font-size:29px}.nav{padding:15px 0}nav{gap:12px}.linkcards{grid-template-columns:1fr}.hero{padding-top:35px}}
+@media(max-width:520px){.alert-maps{grid-template-columns:1fr}.webcam-grid{grid-template-columns:1fr}.forecast-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stats-grid{grid-template-columns:1fr 1fr}.stat-value{font-size:23px}.grid{grid-template-columns:1fr 1fr;gap:10px}.card{padding:17px;border-radius:15px}.card.primary{grid-column:span 2}.metric{font-size:29px}.nav{padding:15px 0}nav{gap:12px}.linkcards{grid-template-columns:1fr}.hero{padding-top:35px}}
 </style></head>
 <body><header><div class="wrap nav"><a href="/" class="brand">☁ Meteo<span>Bientina</span></a><nav><a href="#diretta">Diretta</a><a href="#grafici">Grafici</a><a href="#previsioni">Previsioni</a><a href="#webcam">Webcam</a><a href="#allerte">Allerte</a></nav></div></header>
 <main class="wrap">
@@ -80,7 +80,17 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;paddin
 <p class="webcam-caption">Anteprima in diretta dal sito Meteo POP; disponibilità gestita dalla sorgente.</p>
 <a class="webcam-link" href="https://www.meteopop.it/stazione_meteo_cascina/view_webcam.php" target="_blank" rel="noopener">Apri webcam originale ↗</a></article>
 </div></section>
-<section id="allerte"><h2>⚠️ Allerte e bollettini</h2><div class="notice"><strong>Consulta sempre le fonti ufficiali.</strong> Le informazioni sul sito hanno finalità divulgativa e non sostituiscono le comunicazioni della Protezione Civile. <a style="color:var(--cyan)" href="https://www.cfr.toscana.it/" target="_blank" rel="noopener">Centro Funzionale Regione Toscana ↗</a></div></section>
+<section id="allerte"><h2>⚠️ Allerte ufficiali Toscana</h2>
+<div class="card">
+<div class="alert-head"><div><div class="alert-zone">📍 Bientina · Zona A4 – Valdarno Inferiore</div><div class="foot">Bollettino di valutazione delle criticità · Centro Funzionale Regione Toscana</div></div><a style="color:var(--cyan);font-weight:700" href="https://cfr.toscana.it/index.php/supports/scripts/bollettini/gprs/monitoraggio/index.php?IDS=20&amp;IDSS=76" target="_blank" rel="noopener">Bollettino ufficiale ↗</a></div>
+<div class="alert-status" id="alert-status" role="status">In attesa della prima sincronizzazione del bollettino ufficiale.</div>
+<div class="alert-maps" id="alert-maps" hidden>
+<div class="alert-map"><strong id="alert-title-0">Prima mappa ufficiale</strong><a id="alert-link-0" href="https://www.cfr.toscana.it/" target="_blank" rel="noopener"><img id="alert-img-0" alt="Mappa ufficiale delle criticità della Toscana: prima giornata" loading="lazy"></a></div>
+<div class="alert-map"><strong id="alert-title-1">Seconda mappa ufficiale</strong><a id="alert-link-1" href="https://www.cfr.toscana.it/" target="_blank" rel="noopener"><img id="alert-img-1" alt="Mappa ufficiale delle criticità della Toscana: seconda giornata" loading="lazy"></a></div></div>
+<div class="alert-legend"><span><span class="legend-dot" style="background:#65bd64"></span>Verde</span><span><span class="legend-dot" style="background:#f5d834"></span>Giallo</span><span><span class="legend-dot" style="background:#f29c38"></span>Arancione</span><span><span class="legend-dot" style="background:#e64e4e"></span>Rosso</span></div>
+<p class="foot" style="margin-top:14px">Individua sulla mappa la sigla <strong>A4</strong> per Bientina. Il colore può variare in base al rischio e alla fascia oraria: verifica sempre il dettaglio del bollettino ufficiale. L'assenza di aggiornamenti NON significa assenza di allerte.</p></div>
+<div class="notice" style="margin-top:16px"><strong>Fonte ufficiale e sicurezza.</strong> Le informazioni riprodotte hanno finalità divulgativa e non sostituiscono gli avvisi della Protezione Civile o del Comune. Per emergenze chiama il 112. <a style="color:var(--cyan)" href="https://www.cfr.toscana.it/" target="_blank" rel="noopener">Consulta il CFR Toscana ↗</a></div>
+</section>
 <section><h2>📲 MeteoBientina su Telegram</h2><p class="section-sub">Segui il canale per aggiornamenti e bollettini locali.</p><a class="card linkcard" style="display:inline-block" href="https://t.me/meteobientina" target="_blank" rel="noopener">✈️ Apri @meteobientina ↗</a></section>
 </main><footer><div class="wrap">© <span id="year"></span> MeteoBientina · Dati IBIENT6 · Sito informativo indipendente</div></footer>
 <script>
@@ -169,6 +179,27 @@ function refreshWebcam(id,url){
 }
 refreshWebcam('ponsacco-cam','https://www.iw5efr.it/webcam/ponsacco.jpg');
 refreshWebcam('pontedera-cam','https://www.meteoproject.it/ftp/webcam/pontedera/pontedera.jpg');
+// La sorgente delle mappe è il bollettino ufficiale CFR. Non viene dedotto alcun livello.
+fetch('allerte.json?t='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('mancante');return r.json()}).then(a=>{
+ const stamp=Date.parse(a.retrieved_at);
+ if(!Number.isFinite(stamp)||!Array.isArray(a.maps)||a.maps.length!==2)throw Error('incompleto');
+ const age=(Date.now()-stamp)/3600000;
+ const status=document.getElementById('alert-status');
+ const updated=new Date(stamp).toLocaleString('it-IT',{dateStyle:'short',timeStyle:'short',timeZone:'Europe/Rome'});
+ if(age<0||age>36){status.textContent='Ultima sincronizzazione troppo vecchia ('+updated+'). Le mappe non vengono mostrate: consulta il bollettino ufficiale.';return;}
+ status.textContent='Emissione CFR: '+(a.emission||'data non specificata')+' · Sincronizzazione: '+updated+'.';
+ const maps=document.getElementById('alert-maps');
+ a.maps.forEach((url,i)=>{
+  const u=new URL(url);
+  if(u.protocol!=='https:'||!['cfr.toscana.it','www.cfr.toscana.it'].includes(u.hostname))throw Error('fonte mappa non valida');
+  const img=document.getElementById('alert-img-'+i);
+  img.addEventListener('error',()=>{img.style.display='none';status.textContent='Una mappa non è più disponibile sul server CFR: consulta il bollettino ufficiale.';});
+  img.src=u.href;
+  document.getElementById('alert-link-'+i).href=a.source;
+  document.getElementById('alert-title-'+i).textContent=i===0?'Mappa ufficiale · oggi':'Mappa ufficiale · domani';
+ });
+ maps.hidden=false;
+}).catch(()=>{document.getElementById('alert-status').textContent='Bollettino non ancora sincronizzato: consulta il Centro Funzionale Regionale per gli avvisi in vigore.';});
 fetch('data.json?ts='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('dati assenti');return r.json()}).then(data=>{
  const d=data.current;if(!d||!d.time)return;
  set('temp',d.temp);set('humidity',d.humidity,0);set('pressure',d.pressure);set('wind',d.wind);set('gust',d.gust);set('rain',d.rain);set('rainrate',d.rainrate);
