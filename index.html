@@ -459,17 +459,49 @@ function updateGauges(data,history=[]){
   }else trend.textContent='Tendenza: storico insufficiente';
  }
 }
-fetch('data.json?ts='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('dati assenti');return r.json()}).then(data=>{
+// Cloudflare Workers è la fonte primaria. Il file GitHub resta un backup.
+// Non usare dati con timestamp non valido o futuri; non dichiarare online una stazione con dati vecchi.
+async function weatherJSON(url,timeoutMs=8000){
+ const controller=new AbortController();
+ const timeout=setTimeout(()=>controller.abort(),timeoutMs);
+ try{
+  const response=await fetch(url,{cache:'no-store',signal:controller.signal});
+  if(!response.ok)throw new Error('Dati meteo non disponibili: '+response.status);
+  const payload=await response.json();
+  if(!payload||!payload.current||!Number.isFinite(Date.parse(payload.current.time)))throw new Error('Dati meteo incompleti');
+  return payload;
+ }finally{clearTimeout(timeout);}
+}
+async function loadWeather(){
+ const worker='https://meteobientina-live.matteoemati.workers.dev/data';
+ const backup='data.json?ts='+Date.now();
+ let primary=null;
+ try{primary=await weatherJSON(worker);}catch(err){console.warn('Cloudflare non disponibile, uso il backup GitHub.');}
+ if(primary){
+  const age=Date.now()-Date.parse(primary.current.time);
+  if(age>=0&&age<35*60000)return {data:primary,source:'Cloudflare'};
+ }
+ let fallback=null;
+ try{fallback=await weatherJSON(backup);}catch(err){console.warn('Backup GitHub non disponibile.');}
+ if(primary&&fallback){
+  return Date.parse(primary.current.time)>=Date.parse(fallback.current.time)?
+   {data:primary,source:'Cloudflare'}:{data:fallback,source:'GitHub'};
+ }
+ if(primary)return {data:primary,source:'Cloudflare'};
+ if(fallback)return {data:fallback,source:'GitHub'};
+ throw new Error('Nessuna fonte di dati meteo disponibile');
+}
+loadWeather().then(({data,source})=>{
  const d=data.current;if(!d||!d.time)return;
  set('temp',d.temp);set('humidity',d.humidity,0);set('pressure',d.pressure);set('wind',d.wind);set('gust',d.gust);set('rain',d.rain);set('rainrate',d.rainrate);
  updateGauges(d,data.history);
  document.getElementById('winddir').textContent='Direzione: '+(typeof d.winddir==='number'?d.winddir+'°':'—');
  const t=new Date(d.time),mins=(Date.now()-t.getTime())/60000;
  document.getElementById('updated').textContent=t.toLocaleString('it-IT',{timeZone:'Europe/Rome',dateStyle:'short',timeStyle:'short'});
- document.getElementById('station-state').textContent=mins>=0&&mins<35?'ONLINE · dati recenti':'DATI NON RECENTI';
- document.getElementById('status-text').textContent=mins>=0&&mins<35?'Stazione online · dati aggiornati':'Ultimi dati disponibili · potrebbero non essere recenti';
+ document.getElementById('station-state').textContent=(mins>=0&&mins<35?'ONLINE · dati recenti':'DATI NON RECENTI')+' · '+source;
+ document.getElementById('status-text').textContent=(mins>=0&&mins<35?'Stazione online · dati aggiornati':'Ultimi dati disponibili · potrebbero non essere recenti')+' · Fonte: '+source;
  if(mins>=0&&mins<35)document.getElementById('status-dot').classList.add('ok');
  ['temp','humidity','pressure','wind','rain'].forEach(k=>graph(data.history,k));
  statistics(data.history);
-}).catch(()=>{document.getElementById('status-text').textContent='Dati in attesa di configurazione';});
+}).catch(()=>{document.getElementById('status-text').textContent='Dati non disponibili da Cloudflare né da GitHub';document.getElementById('station-state').textContent='DATI NON DISPONIBILI';});
 </script></body></html>
