@@ -16,12 +16,12 @@ main{padding-bottom:72px}.hero{padding:53px 0 28px}.eyebrow{letter-spacing:2px;t
 .card.primary{grid-column:span 2;background:linear-gradient(125deg,#224866,#17263e)}.metric-label{color:var(--muted);font-size:14px;display:flex;align-items:center;gap:9px}.metric{font-size:clamp(29px,3.8vw,48px);font-weight:770;letter-spacing:-1.6px;margin:9px 0 2px;font-variant-numeric:tabular-nums}
 .primary .metric{font-size:clamp(55px,7vw,87px)}.unit{font-size:.46em;color:#d3e6f4;letter-spacing:0}.foot{font-size:13px;color:var(--muted)}
 section{padding-top:48px}section h2{font-size:26px;letter-spacing:-.6px;margin:0 0 18px}.section-sub{color:var(--muted);margin:-8px 0 22px}.cols{display:grid;grid-template-columns:2fr 1fr;gap:16px}
-.chart{width:100%;height:220px;display:block}.chart text{fill:var(--muted);font:12px system-ui}.chart polyline{fill:none;stroke:var(--cyan);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.chart line{stroke:#3a5368;stroke-dasharray:3 7}
+.chart-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.chart-card{min-width:0}.chart-card .chart{margin-top:14px}.stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.stat-value{font-size:27px;font-weight:750;margin:9px 0 0}.stats-note{margin-top:14px;color:var(--muted);font-size:13px}.chart-empty{fill:var(--muted)}.chart{width:100%;height:220px;display:block}.chart text{fill:var(--muted);font:12px system-ui}.chart polyline{fill:none;stroke:var(--cyan);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.chart line{stroke:#3a5368;stroke-dasharray:3 7}
 .linkcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.linkcard{display:block;transition:transform .15s}.linkcard:hover{transform:translateY(-3px);text-decoration:none}.linkcard .icon{font-size:31px}.linkcard h3{margin:12px 0 5px}.linkcard p{margin:0;color:var(--muted);font-size:14px}
 .notice{padding:18px 22px;border:1px solid var(--line);border-radius:16px;background:#142238;color:var(--muted)}.notice strong{color:white}
 footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;padding:24px 0}
-@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cols{grid-template-columns:1fr}.linkcards{grid-template-columns:1fr 1fr}}
-@media(max-width:520px){.grid{grid-template-columns:1fr 1fr;gap:10px}.card{padding:17px;border-radius:15px}.card.primary{grid-column:span 2}.metric{font-size:29px}.nav{padding:15px 0}nav{gap:12px}.linkcards{grid-template-columns:1fr}.hero{padding-top:35px}}
+@media(max-width:850px){.chart-grid{grid-template-columns:1fr}.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cols{grid-template-columns:1fr}.linkcards{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.stats-grid{grid-template-columns:1fr 1fr}.stat-value{font-size:23px}.grid{grid-template-columns:1fr 1fr;gap:10px}.card{padding:17px;border-radius:15px}.card.primary{grid-column:span 2}.metric{font-size:29px}.nav{padding:15px 0}nav{gap:12px}.linkcards{grid-template-columns:1fr}.hero{padding-top:35px}}
 </style></head>
 <body><header><div class="wrap nav"><a href="/" class="brand">☁ Meteo<span>Bientina</span></a><nav><a href="#diretta">Diretta</a><a href="#grafici">Grafici</a><a href="#webcam">Webcam</a><a href="#allerte">Allerte</a></nav></div></header>
 <main class="wrap">
@@ -35,9 +35,21 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;paddin
 <div class="card"><div class="metric-label">🌧️ Pioggia oggi</div><div class="metric"><span id="rain">—</span><span class="unit"> mm</span></div><div class="foot">Accumulo giornaliero</div></div>
 <div class="card"><div class="metric-label">☔ Intensità pioggia</div><div class="metric"><span id="rainrate">—</span><span class="unit"> mm/h</span></div><div class="foot">Precipitazione in corso</div></div>
 </div></section>
-<section id="grafici"><h2>📈 Andamento meteorologico</h2><p class="section-sub">Temperatura rilevata nelle ultime 24 ore, quando disponibile.</p>
-<div class="cols"><div class="card"><div class="metric-label">Temperatura · ultime 24 ore</div><svg id="tempchart" class="chart" viewBox="0 0 700 220" role="img" aria-label="Grafico temperature delle ultime 24 ore"><text x="25" y="115">Lo storico sarà disponibile dopo l'attivazione dei dati.</text></svg></div>
-<div class="card"><div class="metric-label">📡 La stazione</div><h3>Weather Underground IBIENT6</h3><p class="foot">Dati trasmessi dalla stazione meteo di Bientina. Se i dati risultano assenti o datati, consultare la data dell'ultima rilevazione.</p><p><a style="color:var(--cyan)" href="https://www.wunderground.com/dashboard/pws/IBIENT6" target="_blank" rel="noopener">Apri Weather Underground ↗</a></p></div></div></section>
+<section id="grafici"><h2>📈 Grafici meteo</h2><p class="section-sub">Andamento delle ultime 24 ore, basato sui dati campionati dalla stazione IBIENT6.</p>
+<div class="chart-grid">
+<div class="card chart-card"><div class="metric-label">🌡️ Temperatura · °C</div><svg id="chart-temp" class="chart" viewBox="0 0 700 220" role="img" aria-label="Grafico temperatura nelle ultime 24 ore"></svg></div>
+<div class="card chart-card"><div class="metric-label">💧 Umidità · %</div><svg id="chart-humidity" class="chart" viewBox="0 0 700 220" role="img" aria-label="Grafico umidità nelle ultime 24 ore"></svg></div>
+<div class="card chart-card"><div class="metric-label">🧭 Pressione · hPa</div><svg id="chart-pressure" class="chart" viewBox="0 0 700 220" role="img" aria-label="Grafico pressione nelle ultime 24 ore"></svg></div>
+<div class="card chart-card"><div class="metric-label">💨 Vento · km/h</div><svg id="chart-wind" class="chart" viewBox="0 0 700 220" role="img" aria-label="Grafico velocità del vento nelle ultime 24 ore"></svg></div>
+<div class="card chart-card"><div class="metric-label">🌧️ Pioggia accumulata · mm</div><svg id="chart-rain" class="chart" viewBox="0 0 700 220" role="img" aria-label="Grafico pioggia accumulata nelle ultime 24 ore"></svg></div>
+<div class="card chart-card"><div class="metric-label">📡 La stazione</div><h3>Weather Underground IBIENT6</h3><p class="foot">Le misure sono aggiornate attraverso GitHub Actions. I grafici si costruiscono progressivamente con i nuovi campioni; non sono una ricostruzione delle osservazioni precedenti.</p><p><a style="color:var(--cyan)" href="https://www.wunderground.com/dashboard/pws/IBIENT6" target="_blank" rel="noopener">Apri Weather Underground ↗</a></p></div>
+</div></section>
+<section id="statistiche"><h2>📊 Estremi della giornata</h2><p class="section-sub">Valori minimi e massimi calcolati sui campioni disponibili oggi, ora italiana.</p><div class="stats-grid">
+<div class="card"><div class="metric-label">🌡️ Temperatura minima</div><div class="stat-value" id="stat-temp-min">—</div></div>
+<div class="card"><div class="metric-label">☀️ Temperatura massima</div><div class="stat-value" id="stat-temp-max">—</div></div>
+<div class="card"><div class="metric-label">💧 Umidità minima / massima</div><div class="stat-value" id="stat-humidity">—</div></div>
+<div class="card"><div class="metric-label">🌪️ Raffica più alta rilevata</div><div class="stat-value" id="stat-gust">—</div></div>
+</div><p class="stats-note" id="stats-note">Le statistiche saranno disponibili con i nuovi rilevamenti.</p></section>
 <section id="webcam"><h2>📷 Webcam dei dintorni</h2><p class="section-sub">Collegamenti a webcam di terzi: disponibilità e aggiornamenti dipendono dai rispettivi gestori.</p>
 <div class="linkcards"><a class="card linkcard" href="https://www.meteopop.it/webcam-live/webcam-monte-serra-live-vista-in-tempo-reale-sui-monti-pisani-e-sulla-verruca/" target="_blank" rel="noopener"><div class="icon">⛰️</div><h3>Monte Serra</h3><p>Vista sui Monti Pisani · webcam esterna ↗</p></a>
 <a class="card linkcard" href="https://mercatopontedera.it/webcam/" target="_blank" rel="noopener"><div class="icon">🏙️</div><h3>Pontedera</h3><p>Webcam cittadina · sito esterno ↗</p></a>
@@ -49,12 +61,41 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;paddin
 document.getElementById('year').textContent=new Date().getFullYear();
 function number(v,dec=1){return typeof v==='number'&&Number.isFinite(v)?v.toLocaleString('it-IT',{minimumFractionDigits:dec,maximumFractionDigits:dec}):'—'}
 function set(id,v,d=1){document.getElementById(id).textContent=number(v,d)}
-function draw(history){
- const svg=document.getElementById('tempchart');
- const now=Date.now();const list=(Array.isArray(history)?history:[]).filter(p=>p&&Number.isFinite(p.temp)&&Date.parse(p.time)>now-86400000).sort((a,b)=>Date.parse(a.time)-Date.parse(b.time));
- if(list.length<2)return;const vals=list.map(p=>p.temp),min=Math.floor(Math.min(...vals)-1),max=Math.ceil(Math.max(...vals)+1),range=Math.max(max-min,1),x0=48,y0=20,w=620,h=165;
- const coords=list.map(p=>[(x0+((Date.parse(p.time)-(now-86400000))/86400000)*w).toFixed(1),(y0+(max-p.temp)/range*h).toFixed(1)].join(',')).join(' ');
- svg.innerHTML='<line x1="48" x2="668" y1="20" y2="20"/><line x1="48" x2="668" y1="103" y2="103"/><line x1="48" x2="668" y1="185" y2="185"/><text x="5" y="24">'+max+'°</text><text x="5" y="107">'+number((max+min)/2,0)+'°</text><text x="5" y="189">'+min+'°</text><text x="48" y="211">24 ore fa</text><text x="627" y="211">Adesso</text><polyline points="'+coords+'"/>';
+const finite=v=>typeof v==='number'&&Number.isFinite(v);
+function graph(history,key){
+ const svg=document.getElementById('chart-'+key);
+ const now=Date.now(),start=now-86400000;
+ const points=(Array.isArray(history)?history:[]).filter(p=>p&&finite(p[key])&&Number.isFinite(Date.parse(p.time))&&Date.parse(p.time)>=start&&Date.parse(p.time)<=now+60000).sort((a,b)=>Date.parse(a.time)-Date.parse(b.time));
+ if(points.length<2){svg.innerHTML='<text class="chart-empty" x="30" y="115">Grafico in costruzione: servono almeno due rilevazioni.</text>';return;}
+ const vals=points.map(p=>p[key]),lo=Math.min(...vals),hi=Math.max(...vals),pad=Math.max((hi-lo)*.15,key==='pressure'?.4:.3),min=lo-pad,max=hi+pad,range=max-min;
+ const x0=50,y0=20,w=610,h=160;
+ const pt=p=>[(x0+Math.max(0,Math.min(1,(Date.parse(p.time)-start)/86400000))*w).toFixed(1),(y0+(max-p[key])/range*h).toFixed(1)].join(',');
+ // Suddividi le linee quando manca una rilevazione per più di 75 minuti.
+ const groups=[];let current=[];
+ for(const p of points){
+  if(current.length&&Date.parse(p.time)-Date.parse(current[current.length-1].time)>75*60000){groups.push(current);current=[];}
+  current.push(p);
+ }
+ if(current.length)groups.push(current);
+ const fmt=v=>number(v,key==='humidity'?0:1);
+ const lines='<line x1="50" x2="660" y1="20" y2="20"/><line x1="50" x2="660" y1="100" y2="100"/><line x1="50" x2="660" y1="180" y2="180"/>';
+ const labels='<text x="4" y="24">'+fmt(max)+'</text><text x="4" y="104">'+fmt((max+min)/2)+'</text><text x="4" y="184">'+fmt(min)+'</text><text x="50" y="211">24h fa</text><text x="621" y="211">Adesso</text>';
+ const curves=groups.filter(g=>g.length>1).map(g=>'<polyline points="'+g.map(pt).join(' ')+'"/>').join('');
+ const dots=groups.filter(g=>g.length===1).map(g=>'<circle cx="'+pt(g[0]).split(',')[0]+'" cy="'+pt(g[0]).split(',')[1]+'" r="3" fill="var(--cyan)"/>').join('');
+ svg.innerHTML=lines+labels+curves+dots;
+}
+function statistics(history){
+ const now=new Date();
+ const dateKey=d=>new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Rome',year:'numeric',month:'2-digit',day:'2-digit'}).format(d);
+ const today=dateKey(now);
+ const list=(Array.isArray(history)?history:[]).filter(p=>p&&Number.isFinite(Date.parse(p.time))&&dateKey(new Date(p.time))===today);
+ const values=k=>list.map(p=>p[k]).filter(finite);
+ const temp=values('temp'),humidity=values('humidity'),gust=values('gust');
+ document.getElementById('stat-temp-min').textContent=temp.length?number(Math.min(...temp))+' °C':'—';
+ document.getElementById('stat-temp-max').textContent=temp.length?number(Math.max(...temp))+' °C':'—';
+ document.getElementById('stat-humidity').textContent=humidity.length?number(Math.min(...humidity),0)+'–'+number(Math.max(...humidity),0)+' %':'—';
+ document.getElementById('stat-gust').textContent=gust.length?number(Math.max(...gust))+' km/h':'—';
+ document.getElementById('stats-note').textContent=list.length?'Statistiche parziali su '+list.length+' rilevazioni registrate oggi (Europe/Rome).':'Nessuna rilevazione registrata oggi.';
 }
 fetch('data.json?ts='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('dati assenti');return r.json()}).then(data=>{
  const d=data.current;if(!d||!d.time)return;
@@ -64,6 +105,7 @@ fetch('data.json?ts='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw Err
  document.getElementById('updated').textContent='Ultima rilevazione: '+t.toLocaleString('it-IT',{timeZone:'Europe/Rome',dateStyle:'short',timeStyle:'short'});
  document.getElementById('status-text').textContent=mins>=0&&mins<35?'Stazione online · dati aggiornati':'Ultimi dati disponibili · potrebbero non essere recenti';
  if(mins>=0&&mins<35)document.getElementById('status-dot').classList.add('ok');
- draw(data.history);
+ ['temp','humidity','pressure','wind','rain'].forEach(k=>graph(data.history,k));
+ statistics(data.history);
 }).catch(()=>{document.getElementById('status-text').textContent='Dati in attesa di configurazione';});
 </script></body></html>
