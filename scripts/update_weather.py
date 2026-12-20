@@ -31,26 +31,27 @@ def numeric(value):
 
 def main():
     if not KEY:
-        print("WU_API_KEY non configurata; nessun aggiornamento.")
-        return 0
+        print("ERRORE CONFIGURAZIONE: WU_API_KEY non disponibile in questa esecuzione.")
+        return 1
     try:
         payload = get("observations/current")
         observations = payload.get("observations") or []
         if not observations:
-            print("WU non ha fornito osservazioni attuali; mantengo i dati precedenti.")
-            return 0
+            print("ERRORE API: nessuna osservazione attuale restituita. I vecchi dati non sono stati sovrascritti.")
+            return 1
         row = observations[0]
         metric = row.get("metric") or {}
         time = row.get("obsTimeUtc")
         if not time:
-            print("Osservazione priva di timestamp; nessuna modifica.")
-            return 0
+            print("ERRORE API: osservazione priva di timestamp; nessuna modifica.")
+            return 1
         try:
             observation_dt = datetime.fromisoformat(time.replace("Z", "+00:00"))
             observation_age = (datetime.now(timezone.utc) - observation_dt).total_seconds() / 60
             print(f"Ultima osservazione API: {time}, età: {observation_age:.0f} minuti")
             if observation_age > 30:
-                print("ATTENZIONE: la API sta restituendo una rilevazione non recente.")
+                print("ERRORE: API Weather Underground restituisce dati vecchi di oltre 30 minuti. Il file pubblico resta invariato.")
+                return 1
         except (ValueError, AttributeError):
             print("Impossibile leggere l'orario dell'osservazione.")
         current = {
