@@ -45,6 +45,14 @@ def main():
         if not time:
             print("Osservazione priva di timestamp; nessuna modifica.")
             return 0
+        try:
+            observation_dt = datetime.fromisoformat(time.replace("Z", "+00:00"))
+            observation_age = (datetime.now(timezone.utc) - observation_dt).total_seconds() / 60
+            print(f"Ultima osservazione API: {time}, età: {observation_age:.0f} minuti")
+            if observation_age > 30:
+                print("ATTENZIONE: la API sta restituendo una rilevazione non recente.")
+        except (ValueError, AttributeError):
+            print("Impossibile leggere l'orario dell'osservazione.")
         current = {
             "time": time,
             "temp": numeric(metric.get("temp")),
