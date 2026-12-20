@@ -76,9 +76,54 @@ def main():
             except (TypeError, ValueError, KeyError, AttributeError):
                 continue
         history[time] = {"time": time, **{field: current[field] for field in fields}}
+        # Tenta di recuperare una volta ogni 6 ore lo storico rapido WU (ultime 24h).
+        # Alcune chiavi non abilitano l'endpoint: il fallimento NON blocca l'aggiornamento.
+        last_sync = old.get("history_fetched_at")
+        try:
+            last_sync_dt = datetime.fromisoformat(last_sync.replace("Z", "+00:00")) if last_sync else None
+        except (ValueError, AttributeError):
+            last_sync_dt = None
+        should_fetch = last_sync_dt is None or datetime.now(timezone.utc) - last_sync_dt > timedelta(hours=6)
+        fetched_at = last_sync
+        if should_fetch:
+            try:
+                rapid = get("observations/all/1day")
+                added = 0
+                for item in (rapid.get("observations") or []):
+                    stamp = item.get("obsTimeUtc")
+                    if not stamp:
+                        continue
+                    instant = datetime.fromisoformat(stamp.replace("Z", "+00:00"))
+                    if instant < cutoff:
+                        continue
+                    metrics = item.get("metric") or {}
+                    sample = {
+                        "time": stamp,
+                        "temp": numeric(metrics.get("temp")),
+                        "humidity": numeric(item.get("humidity")),
+                        "pressure": numeric(metrics.get("pressure")),
+                        "wind": numeric(metrics.get("windSpeed")),
+                        "gust": numeric(metrics.get("windGust")),
+                        "rain": numeric(metrics.get("precipTotal")),
+                        "rainrate": numeric(metrics.get("precipRate"))
+                    }
+                    existing = history.get(stamp, {})
+                    # Mantieni eventuali dati già validi se la risposta rapida è incompleta.
+                    history[stamp] = {"time": stamp, **{
+                        field: sample[field] if sample[field] is not None else existing.get(field)
+                        for field in fields
+                    }}
+                    added += 1
+                fetched_at = datetime.now(timezone.utc).isoformat()
+                print("Storico rapido importato:", added, "campioni.")
+            except Exception as exc:
+                print("Storico rapido non disponibile:", type(exc).__name__)
+        # La rilevazione corrente ha priorità rispetto a qualunque dato storico.
+        history[time] = {"time": time, **{field: current[field] for field in fields}}
         result = {
             "station": STATION, "current": current,
-            "history": sorted(history.values(), key=lambda p:p["time"])
+            "history": sorted(history.values(), key=lambda p:p["time"]),
+            "history_fetched_at": fetched_at
         }
         # JSON non include dati sensibili o API key
         content = json.dumps(result, indent=2, ensure_ascii=False) + "\n"
