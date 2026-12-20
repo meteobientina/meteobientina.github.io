@@ -39,6 +39,7 @@ async function weatherRequest(apiKey, path) {
     stationId: STATION,
     format: "json",
     units: "m",
+    numericPrecision: "decimal",
     apiKey
   }).toString();
   const response = await fetch(u, { headers: { Accept: "application/json" }, signal: AbortSignal.timeout(20000) });
