@@ -208,6 +208,26 @@ footer{background:#eaf0eb;border-color:#d8e3dd;color:#59706c}
 .serra-load-btn{font:inherit;font-weight:750;font-size:12px;border:0;border-radius:9px;padding:9px 14px;background:#206f70;color:white;cursor:pointer;margin-top:3px}
 .serra-load-btn:hover{background:#154f51}
 .webcam-serra-embed[hidden]{display:none}
+
+/* Grafici interattivi - stile console scientifica */
+.graph-periods{display:flex;align-items:center;gap:4px;padding:4px;border:1px solid #d5e4de;border-radius:12px;background:#e8f0eb}
+.graph-period{border:0;background:transparent;color:#536d67;font:inherit;font-weight:750;font-size:12px;padding:10px 15px;border-radius:9px;cursor:pointer}
+.graph-period.is-active{background:#fff;color:#155f60;box-shadow:0 2px 7px #345d4f1c}
+.graph-period:focus-visible{outline:2px solid #197f80;outline-offset:2px}
+.graph-coverage{color:#597470;background:#ebf4ef;border:1px solid #d9e8e1;border-radius:10px;padding:11px 15px;font-size:12px;margin:0 0 18px}
+.graph-header{display:flex;align-items:center;justify-content:space-between;gap:12px}.graph-color-dot{width:12px;height:12px;border-radius:50%;background:var(--graph-color);box-shadow:0 0 0 5px color-mix(in srgb,var(--graph-color) 12%,transparent)}
+.graph-summary{font-size:12px;color:#6b817d;margin-top:8px}
+.chart-shell{position:relative}
+.chart-card .chart{width:100%;height:auto;max-height:240px;min-height:180px}
+.chart-card .chart polyline{stroke:var(--graph-color);stroke-width:3}
+.chart-card .chart line{stroke:#dbe5e3}
+.graph-point{fill:var(--graph-color);fill-opacity:0;stroke:transparent;cursor:crosshair}
+.graph-point:hover,.graph-point:focus{fill-opacity:1;stroke:#fff;stroke-width:2;outline:none}
+.graph-tooltip{position:absolute;z-index:2;left:50%;transform:translateX(-50%);bottom:5px;background:#244347;color:white;border-radius:8px;padding:7px 12px;font-size:12px;box-shadow:0 5px 16px #0002;pointer-events:none;white-space:nowrap;max-width:95%}
+.graph-tooltip[hidden]{display:none}
+.graph-empty{fill:#738582!important}
+.graph-explainer{margin-top:15px;line-height:1.55}
+@media(max-width:520px){.graph-periods{width:100%;justify-content:space-between}.graph-period{flex:1;padding:9px 5px}.graph-tooltip{font-size:11px;white-space:normal}}
 </style></head>
 <body><header><div class="wrap nav"><a href="/" class="brand"><span class="brand-icon" aria-hidden="true">✦</span> Meteo<span>Bientina</span><small>OSSERVATORIO LOCALE</small></a><nav aria-label="Navigazione principale"><a href="#diretta">Dati live</a><a href="#grafici">Grafici</a><a href="#previsioni">Previsioni</a><a href="#webcam">Webcam</a><a href="#allerte">Allerte</a></nav><a class="header-live" href="#diretta"><span class="live-pulse"></span> Stazione IBIENT6</a></div></header>
 <main class="wrap">
@@ -277,15 +297,13 @@ footer{background:#eaf0eb;border-color:#d8e3dd;color:#59706c}
 <div class="gauge-reading"><span id="rainrate">—</span><span class="gauge-unit"> mm/h</span></div>
 <div class="inst-caption">Intensità corrente</div></article>
 </div><p class="gauge-disclaimer">Quadranti e scale sono indicatori visivi; non rappresentano soglie di pericolo o livelli di allerta. La bussola indica la provenienza del vento, se comunicata dalla stazione.</p></section>
-<section id="grafici"><h2>📈 Grafici meteo</h2><p class="section-sub">Andamento delle ultime 24 ore, basato sui dati campionati dalla stazione IBIENT6.</p>
-<div class="chart-grid">
-<div class="card chart-card"><div class="metric-label">🌡️ Temperatura · °C</div><svg id="chart-temp" class="chart" viewBox="0 0 700 220" role="img" aria-label="Grafico temperatura nelle ultime 24 ore"></svg></div>
-<div class="card chart-card"><div class="metric-label">💧 Umidità · %</div><svg id="chart-humidity" class="chart" viewBox="0 0 700 220" role="img" aria-label="Grafico umidità nelle ultime 24 ore"></svg></div>
-<div class="card chart-card"><div class="metric-label">🧭 Pressione · hPa</div><svg id="chart-pressure" class="chart" viewBox="0 0 700 220" role="img" aria-label="Grafico pressione nelle ultime 24 ore"></svg></div>
-<div class="card chart-card"><div class="metric-label">💨 Vento · km/h</div><svg id="chart-wind" class="chart" viewBox="0 0 700 220" role="img" aria-label="Grafico velocità del vento nelle ultime 24 ore"></svg></div>
-<div class="card chart-card"><div class="metric-label">🌧️ Pioggia accumulata · mm</div><svg id="chart-rain" class="chart" viewBox="0 0 700 220" role="img" aria-label="Grafico pioggia accumulata nelle ultime 24 ore"></svg></div>
-<div class="card chart-card"><div class="metric-label">📡 La stazione</div><h3>Weather Underground IBIENT6</h3><p class="foot">Le misure sono aggiornate attraverso GitHub Actions. I grafici si costruiscono progressivamente con i nuovi campioni; non sono una ricostruzione delle osservazioni precedenti.</p><p><a style="color:var(--cyan)" href="https://www.wunderground.com/dashboard/pws/IBIENT6" target="_blank" rel="noopener">Apri Weather Underground ↗</a></p></div>
-</div></section>
+<section id="grafici"><div class="section-heading"><div><div class="section-kicker">02 / ANALISI DELLE RILEVAZIONI</div><h2>Grafici meteorologici</h2><p class="section-sub">Andamento e valori minimi/massimi delle osservazioni disponibili.</p></div><div class="graph-periods" role="group" aria-label="Periodo dei grafici"><button type="button" class="graph-period is-active" data-period="24" aria-pressed="true">24 ore</button><button type="button" class="graph-period" data-period="168" aria-pressed="false">7 giorni</button><button type="button" class="graph-period" data-period="720" aria-pressed="false">30 giorni</button></div></div>
+<p class="graph-coverage" id="graph-coverage" role="status">Caricamento delle rilevazioni disponibili…</p>
+<div class="chart-grid"><div class="card chart-card" style="--graph-color:#cb7744" data-chart-card="temp"><div class="graph-header"><div><div class="metric-label">🌡️ Temperatura · °C</div><div class="graph-summary" id="graph-summary-temp">In attesa dei dati</div></div><div class="graph-color-dot"></div></div><div class="chart-shell"><svg id="chart-temp" class="chart" viewBox="0 0 700 220" role="img" aria-label="Grafico 🌡️ Temperatura"></svg><div class="graph-tooltip" id="graph-tip-temp" hidden></div></div></div>
+<div class="card chart-card" style="--graph-color:#198eaa" data-chart-card="humidity"><div class="graph-header"><div><div class="metric-label">💧 Umidità · %</div><div class="graph-summary" id="graph-summary-humidity">In attesa dei dati</div></div><div class="graph-color-dot"></div></div><div class="chart-shell"><svg id="chart-humidity" class="chart" viewBox="0 0 700 220" role="img" aria-label="Grafico 💧 Umidità"></svg><div class="graph-tooltip" id="graph-tip-humidity" hidden></div></div></div>
+<div class="card chart-card" style="--graph-color:#7476b1" data-chart-card="pressure"><div class="graph-header"><div><div class="metric-label">◉ Pressione · hPa</div><div class="graph-summary" id="graph-summary-pressure">In attesa dei dati</div></div><div class="graph-color-dot"></div></div><div class="chart-shell"><svg id="chart-pressure" class="chart" viewBox="0 0 700 220" role="img" aria-label="Grafico ◉ Pressione"></svg><div class="graph-tooltip" id="graph-tip-pressure" hidden></div></div></div>
+<div class="card chart-card" style="--graph-color:#288a74" data-chart-card="wind"><div class="graph-header"><div><div class="metric-label">💨 Vento · km/h</div><div class="graph-summary" id="graph-summary-wind">In attesa dei dati</div></div><div class="graph-color-dot"></div></div><div class="chart-shell"><svg id="chart-wind" class="chart" viewBox="0 0 700 220" role="img" aria-label="Grafico 💨 Vento"></svg><div class="graph-tooltip" id="graph-tip-wind" hidden></div></div></div>
+<div class="card chart-card" style="--graph-color:#3384ba" data-chart-card="rain"><div class="graph-header"><div><div class="metric-label">🌧️ Pioggia accumulata · mm</div><div class="graph-summary" id="graph-summary-rain">In attesa dei dati</div></div><div class="graph-color-dot"></div></div><div class="chart-shell"><svg id="chart-rain" class="chart" viewBox="0 0 700 220" role="img" aria-label="Grafico 🌧️ Pioggia accumulata"></svg><div class="graph-tooltip" id="graph-tip-rain" hidden></div></div></div></div><p class="foot graph-explainer">Passa il mouse o tocca un punto per leggere valore e orario. I periodi di 7 e 30 giorni si popolano gradualmente con i dati archiviati; non vengono inventate rilevazioni mancanti. La pioggia è l'accumulo giornaliero riportato dalla stazione, che può azzerarsi al cambio del giorno.</p></section>
 <section id="statistiche"><h2>📊 Estremi della giornata</h2><p class="section-sub">Valori minimi e massimi calcolati sui campioni disponibili oggi, ora italiana.</p><div class="stats-grid">
 <div class="card"><div class="metric-label">🌡️ Temperatura minima</div><div class="stat-value" id="stat-temp-min">—</div></div>
 <div class="card"><div class="metric-label">☀️ Temperatura massima</div><div class="stat-value" id="stat-temp-max">—</div></div>
@@ -326,33 +344,66 @@ document.getElementById('year').textContent=new Date().getFullYear();
 function number(v,dec=1){return typeof v==='number'&&Number.isFinite(v)?v.toLocaleString('it-IT',{minimumFractionDigits:dec,maximumFractionDigits:dec}):'—'}
 function set(id,v,d=1){document.getElementById(id).textContent=number(v,d)}
 const finite=v=>typeof v==='number'&&Number.isFinite(v);
-function graph(history,key){
- const svg=document.getElementById('chart-'+key);
- const now=Date.now(),start=now-86400000;
- const points=(Array.isArray(history)?history:[]).filter(p=>p&&finite(p[key])&&Number.isFinite(Date.parse(p.time))&&Date.parse(p.time)>=start&&Date.parse(p.time)<=now+60000).sort((a,b)=>Date.parse(a.time)-Date.parse(b.time));
- if(points.length===0){svg.innerHTML='<text class="chart-empty" x="30" y="115">Nessun dato storico disponibile per questo parametro.</text>';return;}
- if(points.length===1){
-  const n=number(points[0][key],key==='humidity'?0:1);
-  svg.innerHTML='<line x1="50" x2="660" y1="110" y2="110"/><circle cx="640" cy="110" r="6" fill="var(--cyan)"/><text x="50" y="85">Ultimo campione: '+n+'</text><text x="50" y="160">Lo storico si completa con le prossime rilevazioni.</text>';
-  return;
- }
- const vals=points.map(p=>p[key]),lo=Math.min(...vals),hi=Math.max(...vals),pad=Math.max((hi-lo)*.15,key==='pressure'?.4:.3),min=lo-pad,max=hi+pad,range=max-min;
- const x0=50,y0=20,w=610,h=160;
- const pt=p=>[(x0+Math.max(0,Math.min(1,(Date.parse(p.time)-start)/86400000))*w).toFixed(1),(y0+(max-p[key])/range*h).toFixed(1)].join(',');
- // Suddividi le linee quando manca una rilevazione per più di 75 minuti.
- const groups=[];let current=[];
- for(const p of points){
-  if(current.length&&Date.parse(p.time)-Date.parse(current[current.length-1].time)>75*60000){groups.push(current);current=[];}
-  current.push(p);
- }
- if(current.length)groups.push(current);
- const fmt=v=>number(v,key==='humidity'?0:1);
- const lines='<line x1="50" x2="660" y1="20" y2="20"/><line x1="50" x2="660" y1="100" y2="100"/><line x1="50" x2="660" y1="180" y2="180"/>';
- const labels='<text x="4" y="24">'+fmt(max)+'</text><text x="4" y="104">'+fmt((max+min)/2)+'</text><text x="4" y="184">'+fmt(min)+'</text><text x="50" y="211">24h fa</text><text x="621" y="211">Adesso</text>';
- const curves=groups.filter(g=>g.length>1).map(g=>'<polyline points="'+g.map(pt).join(' ')+'"/>').join('');
- const dots=groups.filter(g=>g.length===1).map(g=>'<circle cx="'+pt(g[0]).split(',')[0]+'" cy="'+pt(g[0]).split(',')[1]+'" r="3" fill="var(--cyan)"/>').join('');
- svg.innerHTML=lines+labels+curves+dots;
+// Navigazione delle serie temporali. Il Worker può fornire fino a 30 giorni di storico.
+let chartHistory=[], chartPeriod=24;
+const chartMeta={temp:{unit:'°C',digits:1},humidity:{unit:'%',digits:0},pressure:{unit:'hPa',digits:1},wind:{unit:'km/h',digits:1},rain:{unit:'mm',digits:1}};
+const chartEscape=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function chartLabel(time,period){
+ const d=new Date(time);
+ return d.toLocaleString('it-IT',{timeZone:'Europe/Rome',day:period>24?'2-digit':undefined,month:period>24?'2-digit':undefined,hour:'2-digit',minute:'2-digit'});
 }
+function graph(history,key){
+ const svg=document.getElementById('chart-'+key),summary=document.getElementById('graph-summary-'+key);
+ const tip=document.getElementById('graph-tip-'+key),meta=chartMeta[key],now=Date.now(),span=chartPeriod*3600000,start=now-span;
+ const points=(Array.isArray(history)?history:[]).filter(p=>p&&finite(p[key])&&Number.isFinite(Date.parse(p.time))&&Date.parse(p.time)>=start&&Date.parse(p.time)<=now+60000).sort((a,b)=>Date.parse(a.time)-Date.parse(b.time));
+ tip.hidden=true;
+ if(!points.length){svg.innerHTML='<text x="40" y="106" class="graph-empty">Nessuna rilevazione nel periodo selezionato.</text>';summary.textContent='Storico non disponibile';return;}
+ const vals=points.map(p=>p[key]),lo=Math.min(...vals),hi=Math.max(...vals);
+ summary.textContent='Min '+number(lo,meta.digits)+' · Max '+number(hi,meta.digits)+' '+meta.unit+' · '+points.length+' campioni';
+ if(points.length===1){svg.innerHTML='<text x="40" y="104" class="graph-empty">Una sola rilevazione disponibile: '+number(lo,meta.digits)+' '+chartEscape(meta.unit)+'</text>';return;}
+ const pad=Math.max((hi-lo)*.15,key==='pressure'?.4:.3),min=lo-pad,max=hi+pad,range=max-min,x0=52,y0=20,w=615,h=156;
+ const xy=p=>[(x0+Math.max(0,Math.min(1,(Date.parse(p.time)-start)/span))*w),(y0+(max-p[key])/range*h)];
+ // Limita il numero di elementi SVG mantenendo comunque minimi/massimi dei campioni.
+ const limit=160,step=Math.max(1,Math.ceil(points.length/limit));let samples=points.filter((_,i)=>i%step===0);
+ for(const p of [points.reduce((a,b)=>b[key]<a[key]?b:a),points.reduce((a,b)=>b[key]>a[key]?b:a),points[points.length-1]])if(!samples.includes(p))samples.push(p);
+ samples.sort((a,b)=>Date.parse(a.time)-Date.parse(b.time));
+ const maxGap=chartPeriod<=24?75*60000:chartPeriod<=168?4*3600000:16*3600000;
+ const groups=[];let group=[];
+ for(const point of samples){
+  if(group.length&&Date.parse(point.time)-Date.parse(group[group.length-1].time)>maxGap){groups.push(group);group=[];}
+  group.push(point);
+ }
+ if(group.length)groups.push(group);
+ const lines=[0,1,2].map(n=>'<line x1="'+x0+'" x2="'+(x0+w)+'" y1="'+(y0+n*h/2)+'" y2="'+(y0+n*h/2)+'"/>').join('');
+ const fmt=v=>number(v,meta.digits);
+ const labels='<text x="3" y="24">'+fmt(max)+'</text><text x="3" y="102">'+fmt((max+min)/2)+'</text><text x="3" y="180">'+fmt(min)+'</text><text x="52" y="211">'+(chartPeriod===24?'24 ore fa':chartPeriod===168?'7 giorni fa':'30 giorni fa')+'</text><text x="625" y="211">Adesso</text>';
+ const curves=groups.map(g=>g.length>1?'<polyline points="'+g.map(p=>xy(p).map(n=>n.toFixed(1)).join(',')).join(' ')+'"/>':'').join('');
+ const circles=samples.map(p=>{const [x,y]=xy(p);return '<circle class="graph-point" cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="6" tabindex="0" data-time="'+chartEscape(p.time)+'" data-value="'+p[key]+'"><title>'+chartEscape(chartLabel(p.time,chartPeriod)+' · '+fmt(p[key])+' '+meta.unit)+'</title></circle>';}).join('');
+ svg.innerHTML=lines+labels+curves+circles;
+ const show=e=>{const dot=e.target.closest('.graph-point');if(!dot)return;tip.textContent=chartLabel(dot.dataset.time,chartPeriod)+' · '+number(Number(dot.dataset.value),meta.digits)+' '+meta.unit;tip.hidden=false;};
+ svg.onpointerover=show;svg.onfocusin=show;
+ svg.onpointerout=e=>{if(e.target.closest('.graph-point'))tip.hidden=true;};
+ svg.onfocusout=()=>{tip.hidden=true;};
+ svg.onclick=show;
+}
+function renderGraphs(){
+ const now=Date.now(),cutoff=now-chartPeriod*3600000;
+ const dates=chartHistory.map(p=>Date.parse(p.time)).filter(t=>Number.isFinite(t)&&t>=cutoff&&t<=now+60000);
+ const coverage=document.getElementById('graph-coverage');
+ if(dates.length){
+  const first=new Date(Math.min(...dates)),last=new Date(Math.max(...dates));
+  const fmt=d=>d.toLocaleString('it-IT',{timeZone:'Europe/Rome',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+  coverage.textContent='Storico disponibile nel periodo: dal '+fmt(first)+' al '+fmt(last)+' · '+dates.length+' rilevazioni registrate.';
+ }else coverage.textContent='Nessun dato archiviato in questo periodo. Lo storico si costruirà con le nuove misurazioni.';
+ Object.keys(chartMeta).forEach(key=>graph(chartHistory,key));
+}
+document.querySelectorAll('[data-period]').forEach(button=>{
+ button.addEventListener('click',()=>{
+  chartPeriod=Number(button.dataset.period);
+  document.querySelectorAll('[data-period]').forEach(b=>{const active=b===button;b.classList.toggle('is-active',active);b.setAttribute('aria-pressed',String(active));});
+  renderGraphs();
+ });
+});
 function statistics(history){
  const now=new Date();
  const dateKey=d=>new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Rome',year:'numeric',month:'2-digit',day:'2-digit'}).format(d);
@@ -521,7 +572,7 @@ loadWeather().then(({data,source})=>{
  document.getElementById('station-state').textContent=(mins>=0&&mins<35?'ONLINE · dati recenti':'DATI NON RECENTI')+' · '+source;
  document.getElementById('status-text').textContent=(mins>=0&&mins<35?'Stazione online · dati aggiornati':'Ultimi dati disponibili · potrebbero non essere recenti')+' · Fonte: '+source;
  if(mins>=0&&mins<35)document.getElementById('status-dot').classList.add('ok');
- ['temp','humidity','pressure','wind','rain'].forEach(k=>graph(data.history,k));
+ chartHistory=Array.isArray(data.history)?data.history:[];renderGraphs();
  statistics(data.history);
 }).catch(()=>{document.getElementById('status-text').textContent='Dati non disponibili da Cloudflare né da GitHub';document.getElementById('station-state').textContent='DATI NON DISPONIBILI';});
 </script></body></html>
