@@ -18,7 +18,7 @@ STATION = "IBIENT6"
 
 def get(url_path):
     query = urllib.parse.urlencode({
-        "stationId": STATION, "format": "json", "units": "m",
+        "stationId": STATION, "format": "json", "units": "m", "numericPrecision": "decimal",
         "apiKey": KEY
     })
     url = f"https://api.weather.com/v2/pws/{url_path}?{query}"
