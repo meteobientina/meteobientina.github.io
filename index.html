@@ -493,10 +493,16 @@ async function weatherJSON(url,timeoutMs=4500){
 async function loadWeather(){
  const worker='https://meteobientina-live.matteoemati.workers.dev/data';
  const backup='data.json?ts='+Date.now();
- // Le due fonti si interrogano in parallelo: niente due timeout consecutivi.
- const [p,f]=await Promise.allSettled([weatherJSON(worker,4500),weatherJSON(backup,4500)]);
- const primary=p.status==='fulfilled'?p.value:null;
- const fallback=f.status==='fulfilled'?f.value:null;
+ // Esegui entrambi in parallelo ma mostra SUBITO Cloudflare quando è aggiornato:
+ // un eventuale backup lento non deve ritardare la visualizzazione della pagina.
+ const primaryPromise=weatherJSON(worker,3500).catch(()=>null);
+ const backupPromise=weatherJSON(backup,3500).catch(()=>null);
+ const primary=await primaryPromise;
+ if(primary){
+  const age=Date.now()-Date.parse(primary.current.time);
+  if(age>=0&&age<35*60000)return {data:primary,source:'Cloudflare'};
+ }
+ const fallback=await backupPromise;
  if(primary&&fallback){
   return Date.parse(primary.current.time)>=Date.parse(fallback.current.time)?
    {data:primary,source:'Cloudflare'}:{data:fallback,source:'GitHub'};
