@@ -2,7 +2,7 @@ name: Aggiorna dati meteo IBIENT6
 
 on:
   schedule:
-    - cron: "*/15 * * * *"
+    - cron: "3/5 * * * *"
   workflow_dispatch:
 
 permissions:
