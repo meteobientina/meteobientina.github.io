@@ -1,0 +1,32 @@
+name: Recupera previsioni XML LaMMA Bientina
+on:
+  schedule:
+    - cron: "20 8,15 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: meteobientina-lamma
+  cancel-in-progress: false
+jobs:
+  recupera:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Scarica XML ufficiale Bientina
+        run: python scripts/fetch_lamma.py
+      - name: Archivia XML e struttura
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/lamma-bientina.xml data/lamma-structure.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Acquisisce XML LaMMA Bientina"
+            git pull --rebase origin main
+            git push
+          fi
