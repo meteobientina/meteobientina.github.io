@@ -199,6 +199,15 @@ footer{background:#eaf0eb;border-color:#d8e3dd;color:#59706c}
 @media(max-width:780px){.instrument-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.station-strip{grid-template-columns:1fr;gap:10px}.station-strip>div{border-right:0;border-bottom:1px solid #ffffff25;padding-bottom:8px}.station-strip>div:last-child{border:0;padding:0}}
 @media(max-width:510px){.hero{padding:27px 22px}.instrument-grid{gap:9px}.instrument-card{padding:13px 8px;min-height:278px}.inst-heading{font-size:12px}.inst-tag{font-size:8px}.compass-face{transform:scale(.82);margin:-12px auto}.instrument-card .gauge-reading{font-size:22px}.instrument-card .inst-caption{font-size:11px}}
 @media(prefers-reduced-motion:reduce){.compass-arrow,.rain-fill{transition:none}}
+
+.serra-standby{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;padding:14px;background:linear-gradient(140deg,#e1efea,#f3f5ef);color:#345c59;z-index:1}
+.serra-standby[hidden]{display:none}
+.serra-standby-icon{font-size:30px}
+.serra-standby strong{font-size:14px}
+.serra-standby>span:not(.serra-standby-icon){font-size:11px;max-width:230px;line-height:1.35}
+.serra-load-btn{font:inherit;font-weight:750;font-size:12px;border:0;border-radius:9px;padding:9px 14px;background:#206f70;color:white;cursor:pointer;margin-top:3px}
+.serra-load-btn:hover{background:#154f51}
+.webcam-serra-embed[hidden]{display:none}
 </style></head>
 <body><header><div class="wrap nav"><a href="/" class="brand"><span class="brand-icon" aria-hidden="true">✦</span> Meteo<span>Bientina</span><small>OSSERVATORIO LOCALE</small></a><nav aria-label="Navigazione principale"><a href="#diretta">Dati live</a><a href="#grafici">Grafici</a><a href="#previsioni">Previsioni</a><a href="#webcam">Webcam</a><a href="#allerte">Allerte</a></nav><a class="header-live" href="#diretta"><span class="live-pulse"></span> Stazione IBIENT6</a></div></header>
 <main class="wrap">
@@ -295,7 +304,7 @@ footer{background:#eaf0eb;border-color:#d8e3dd;color:#59706c}
 <p class="webcam-caption">Aggiornamento immagine ogni 5 minuti.</p>
 <a class="webcam-link" href="https://www.iw5efr.it/webcam/ponsacco.jpg" target="_blank" rel="noopener">Apri webcam originale ↗</a></article>
 <article class="webcam-card"><div class="icon">⛰️</div><h3>Monte Serra</h3><p class="foot">Vista da Cascina · Meteo POP</p>
-<div class="webcam-frame webcam-serra-frame" id="serra-frame"><iframe class="webcam-embed webcam-serra-embed" id="serra-embed" src="https://www.meteopop.it/stazione_meteo_cascina/view_webcam.php" title="Webcam di Monte Serra da Cascina" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" scrolling="no"></iframe></div>
+<div class="webcam-frame webcam-serra-frame" id="serra-frame"><div class="serra-standby" id="serra-standby"><span class="serra-standby-icon" aria-hidden="true">⛰️</span><strong>Webcam Monte Serra</strong><span>Carica l’anteprima quando vuoi, senza rallentare il sito.</span><button type="button" class="serra-load-btn" id="serra-load">Mostra webcam</button></div><iframe class="webcam-embed webcam-serra-embed" id="serra-embed" title="Webcam di Monte Serra da Cascina" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" scrolling="no" hidden></iframe></div>
 <p class="webcam-caption">Anteprima in diretta dal sito Meteo POP; disponibilità gestita dalla sorgente.</p>
 <a class="webcam-link" href="https://www.meteopop.it/stazione_meteo_cascina/view_webcam.php" target="_blank" rel="noopener">Apri webcam originale ↗</a></article>
 </div></section>
@@ -387,6 +396,15 @@ function resizeSerra(){
 resizeSerra();
 window.addEventListener('resize',resizeSerra);
 if('ResizeObserver' in window)new ResizeObserver(resizeSerra).observe(document.getElementById('serra-frame'));
+// Le pagine webcam esterne possono tenere la scheda in caricamento a lungo:
+// inizializziamo il frame solo su richiesta del visitatore.
+document.getElementById('serra-load').addEventListener('click',()=>{
+ const frame=document.getElementById('serra-embed');
+ document.getElementById('serra-standby').hidden=true;
+ frame.hidden=false;
+ frame.src='https://www.meteopop.it/stazione_meteo_cascina/view_webcam.php';
+ resizeSerra();
+});
 // Aggiorna solo le immagini JPG, senza ricaricare la pagina.
 function refreshWebcam(id,url){
  const img=document.getElementById(id);
@@ -461,7 +479,7 @@ function updateGauges(data,history=[]){
 }
 // Cloudflare Workers è la fonte primaria. Il file GitHub resta un backup.
 // Non usare dati con timestamp non valido o futuri; non dichiarare online una stazione con dati vecchi.
-async function weatherJSON(url,timeoutMs=8000){
+async function weatherJSON(url,timeoutMs=4500){
  const controller=new AbortController();
  const timeout=setTimeout(()=>controller.abort(),timeoutMs);
  try{
@@ -475,14 +493,10 @@ async function weatherJSON(url,timeoutMs=8000){
 async function loadWeather(){
  const worker='https://meteobientina-live.matteoemati.workers.dev/data';
  const backup='data.json?ts='+Date.now();
- let primary=null;
- try{primary=await weatherJSON(worker);}catch(err){console.warn('Cloudflare non disponibile, uso il backup GitHub.');}
- if(primary){
-  const age=Date.now()-Date.parse(primary.current.time);
-  if(age>=0&&age<35*60000)return {data:primary,source:'Cloudflare'};
- }
- let fallback=null;
- try{fallback=await weatherJSON(backup);}catch(err){console.warn('Backup GitHub non disponibile.');}
+ // Le due fonti si interrogano in parallelo: niente due timeout consecutivi.
+ const [p,f]=await Promise.allSettled([weatherJSON(worker,4500),weatherJSON(backup,4500)]);
+ const primary=p.status==='fulfilled'?p.value:null;
+ const fallback=f.status==='fulfilled'?f.value:null;
  if(primary&&fallback){
   return Date.parse(primary.current.time)>=Date.parse(fallback.current.time)?
    {data:primary,source:'Cloudflare'}:{data:fallback,source:'GitHub'};
