@@ -17,11 +17,22 @@ main{padding-bottom:72px}.hero{padding:53px 0 28px}.eyebrow{letter-spacing:2px;t
 .primary .metric{font-size:clamp(55px,7vw,87px)}.unit{font-size:.46em;color:#d3e6f4;letter-spacing:0}.foot{font-size:13px;color:var(--muted)}
 section{padding-top:48px}section h2{font-size:26px;letter-spacing:-.6px;margin:0 0 18px}.section-sub{color:var(--muted);margin:-8px 0 22px}.cols{display:grid;grid-template-columns:2fr 1fr;gap:16px}
 .chart-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.chart-card{min-width:0}.chart-card .chart{margin-top:14px}.stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.stat-value{font-size:27px;font-weight:750;margin:9px 0 0}.stats-note{margin-top:14px;color:var(--muted);font-size:13px}.chart-empty{fill:var(--muted)}.chart{width:100%;height:220px;display:block}.chart text{fill:var(--muted);font:12px system-ui}.chart polyline{fill:none;stroke:var(--cyan);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.chart line{stroke:#3a5368;stroke-dasharray:3 7}
-.forecast-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:13px}.forecast-day{text-align:center}.forecast-date{font-weight:750}.forecast-icon{font-size:38px;margin:12px 0}.forecast-temp{font-weight:750;font-size:21px}.forecast-rain{color:var(--muted);font-size:13px}.webcam-image{display:block;object-fit:cover}.webcam-unavailable{height:280px;margin-top:15px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;padding:20px;border:1px dashed var(--line);border-radius:14px;color:var(--muted);background:#102036}.webcam-unavailable strong{color:var(--white)}.webcam-unavailable span{font-size:13px}.webcam-preview{margin-top:15px;width:100%;height:280px;border:1px solid var(--line);border-radius:14px;background:#0a1726}.webcam-open{border:1px solid var(--line);border-radius:10px;padding:8px 11px;background:#243d59;color:white;cursor:pointer;font:inherit;margin-top:12px}.webcam-open:hover{background:#355777}.linkcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.linkcard{display:block;transition:transform .15s}.linkcard:hover{transform:translateY(-3px);text-decoration:none}.linkcard .icon{font-size:31px}.linkcard h3{margin:12px 0 5px}.linkcard p{margin:0;color:var(--muted);font-size:14px}
+.forecast-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:13px}.forecast-day{text-align:center}.forecast-date{font-weight:750}.forecast-icon{font-size:38px;margin:12px 0}.forecast-temp{font-weight:750;font-size:21px}.forecast-rain{color:var(--muted);font-size:13px}.webcam-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
+.webcam-card{display:flex;flex-direction:column;min-width:0;background:linear-gradient(145deg,#172940,#111e31);border:1px solid var(--line);border-radius:20px;padding:20px}
+.webcam-card h3{margin:8px 0 5px;font-size:21px}.webcam-card>.foot{min-height:44px}
+.webcam-frame{position:relative;display:block;width:100%;aspect-ratio:16/9;margin-top:12px;overflow:hidden;border-radius:14px;border:1px solid var(--line);background:#091726}
+.webcam-image,.webcam-embed{display:block;width:100%;height:100%;border:0}
+.webcam-image{object-fit:cover;object-position:center center}
+.webcam-embed{background:#0b1524}
+.webcam-caption{font-size:12px;color:var(--muted);margin:12px 0;line-height:1.45}
+.webcam-link{color:var(--cyan);font-weight:650;font-size:14px;margin-top:auto;padding-top:8px}
+.webcam-error{display:none;position:absolute;inset:0;align-items:center;justify-content:center;text-align:center;padding:16px;background:#102036;color:var(--muted);font-size:13px}
+.webcam-frame.is-error .webcam-error{display:flex}
+.linkcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.linkcard{display:block;transition:transform .15s}.linkcard:hover{transform:translateY(-3px);text-decoration:none}.linkcard .icon{font-size:31px}.linkcard h3{margin:12px 0 5px}.linkcard p{margin:0;color:var(--muted);font-size:14px}
 .notice{padding:18px 22px;border:1px solid var(--line);border-radius:16px;background:#142238;color:var(--muted)}.notice strong{color:white}
 footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;padding:24px 0}
-@media(max-width:850px){.forecast-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.chart-grid{grid-template-columns:1fr}.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cols{grid-template-columns:1fr}.linkcards{grid-template-columns:1fr 1fr}}
-@media(max-width:520px){.forecast-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stats-grid{grid-template-columns:1fr 1fr}.stat-value{font-size:23px}.grid{grid-template-columns:1fr 1fr;gap:10px}.card{padding:17px;border-radius:15px}.card.primary{grid-column:span 2}.metric{font-size:29px}.nav{padding:15px 0}nav{gap:12px}.linkcards{grid-template-columns:1fr}.hero{padding-top:35px}}
+@media(max-width:850px){.webcam-grid{grid-template-columns:1fr 1fr}.forecast-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.chart-grid{grid-template-columns:1fr}.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cols{grid-template-columns:1fr}.linkcards{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.webcam-grid{grid-template-columns:1fr}.forecast-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stats-grid{grid-template-columns:1fr 1fr}.stat-value{font-size:23px}.grid{grid-template-columns:1fr 1fr;gap:10px}.card{padding:17px;border-radius:15px}.card.primary{grid-column:span 2}.metric{font-size:29px}.nav{padding:15px 0}nav{gap:12px}.linkcards{grid-template-columns:1fr}.hero{padding-top:35px}}
 </style></head>
 <body><header><div class="wrap nav"><a href="/" class="brand">☁ Meteo<span>Bientina</span></a><nav><a href="#diretta">Diretta</a><a href="#grafici">Grafici</a><a href="#previsioni">Previsioni</a><a href="#webcam">Webcam</a><a href="#allerte">Allerte</a></nav></div></header>
 <main class="wrap">
@@ -51,20 +62,20 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;paddin
 <div class="card"><div class="metric-label">🌪️ Raffica più alta rilevata</div><div class="stat-value" id="stat-gust">—</div></div>
 </div><p class="stats-note" id="stats-note">Le statistiche saranno disponibili con i nuovi rilevamenti.</p></section>
 <section id="previsioni"><h2>🌤️ Previsioni per Bientina</h2><p class="section-sub">Previsioni dei prossimi 5 giorni del modello Open-Meteo: non sono misurazioni della stazione IBIENT6.</p><div id="forecast-status" class="foot" role="status">Caricamento previsioni…</div><div class="forecast-grid" id="forecast-grid"></div><p class="foot" style="margin-top:14px">Fonte: <a style="color:var(--cyan)" href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> · Previsioni indicative, soggette a variazioni.</p></section>
-<section id="webcam"><h2>📷 Webcam dei dintorni</h2><p class="section-sub">Le immagini disponibili si caricano automaticamente senza premere pulsanti. La disponibilità dipende dai gestori delle webcam.</p>
-<div class="linkcards">
-<div class="card"><div class="icon">🏙️</div><h3>Pontedera</h3><p class="foot">Immagine della webcam cittadina · aggiornamento dichiarato dal gestore ogni 30 minuti.</p>
-<a href="https://mercatopontedera.it/webcam/" target="_blank" rel="noopener"><img class="webcam-preview webcam-image" id="pontedera-cam" src="https://www.meteoproject.it/ftp/webcam/pontedera/pontedera.jpg" alt="Webcam di Pontedera, se disponibile" loading="lazy" referrerpolicy="no-referrer"></a>
-<p class="foot" id="pontedera-status">Fonte: Mercato Pontedera / Meteoproject. Se l'immagine non si carica, apri la sorgente.</p>
-<p><a style="color:var(--cyan)" href="https://mercatopontedera.it/webcam/" target="_blank" rel="noopener">Apri webcam originale ↗</a></p></div>
-<div class="card"><div class="icon">🌤️</div><h3>Ponsacco</h3><p class="foot">Webcam meteo · stazione IW5EFR.</p>
-<a href="https://www.iw5efr.it/webcam/ponsacco.jpg" target="_blank" rel="noopener"><img class="webcam-preview webcam-image" id="ponsacco-cam" src="https://www.iw5efr.it/webcam/ponsacco.jpg" alt="Webcam meteo di Ponsacco IW5EFR" loading="lazy"></a>
-<p class="foot">Immagine diretta della webcam, aggiornata automaticamente ogni 5 minuti.</p>
-<p><a style="color:var(--cyan)" href="https://www.iw5efr.it/webcam/ponsacco.jpg" target="_blank" rel="noopener">Apri webcam originale ↗</a></p></div>
-<div class="card"><div class="icon">⛰️</div><h3>Monte Serra</h3><p class="foot">Vista sui Monti Pisani da Cascina · Meteo POP.</p>
-<iframe class="webcam-preview" src="https://www.meteopop.it/stazione_meteo_cascina/view_webcam.php" title="Webcam Monte Serra vista da Cascina - Meteo POP" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
-<p class="foot">Pagina webcam caricata automaticamente. Se il gestore impedisce l'incorporamento o la webcam non è disponibile, usa il link originale.</p>
-<p><a style="color:var(--cyan)" href="https://www.meteopop.it/stazione_meteo_cascina/view_webcam.php" target="_blank" rel="noopener">Apri webcam originale ↗</a></p></div>
+<section id="webcam"><h2>📷 Webcam dei dintorni</h2><p class="section-sub">Immagini visibili subito, con anteprime uniformi. Clicca per aprire la webcam originale.</p>
+<div class="webcam-grid">
+<article class="webcam-card"><div class="icon">🏙️</div><h3>Pontedera</h3><p class="foot">Webcam cittadina · Mercato Pontedera</p>
+<a class="webcam-frame" href="https://mercatopontedera.it/webcam/" target="_blank" rel="noopener" aria-label="Apri la webcam originale di Pontedera"><img class="webcam-image" id="pontedera-cam" src="https://www.meteoproject.it/ftp/webcam/pontedera/pontedera.jpg" alt="Webcam di Pontedera" loading="lazy"><span class="webcam-error">Immagine temporaneamente non disponibile. Apri la webcam originale.</span></a>
+<p class="webcam-caption">Aggiornamento immagine ogni 30 minuti.</p>
+<a class="webcam-link" href="https://mercatopontedera.it/webcam/" target="_blank" rel="noopener">Apri webcam originale ↗</a></article>
+<article class="webcam-card"><div class="icon">🌤️</div><h3>Ponsacco</h3><p class="foot">Webcam meteo · IW5EFR</p>
+<a class="webcam-frame" href="https://www.iw5efr.it/webcam/ponsacco.jpg" target="_blank" rel="noopener" aria-label="Apri l'immagine originale della webcam di Ponsacco"><img class="webcam-image" id="ponsacco-cam" src="https://www.iw5efr.it/webcam/ponsacco.jpg" alt="Webcam meteo di Ponsacco" loading="lazy"><span class="webcam-error">Immagine temporaneamente non disponibile. Apri la webcam originale.</span></a>
+<p class="webcam-caption">Aggiornamento immagine ogni 5 minuti.</p>
+<a class="webcam-link" href="https://www.iw5efr.it/webcam/ponsacco.jpg" target="_blank" rel="noopener">Apri webcam originale ↗</a></article>
+<article class="webcam-card"><div class="icon">⛰️</div><h3>Monte Serra</h3><p class="foot">Vista da Cascina · Meteo POP</p>
+<div class="webcam-frame"><iframe class="webcam-embed" src="https://www.meteopop.it/stazione_meteo_cascina/view_webcam.php" title="Webcam di Monte Serra da Cascina" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+<p class="webcam-caption">Anteprima in diretta dal sito Meteo POP; disponibilità gestita dalla sorgente.</p>
+<a class="webcam-link" href="https://www.meteopop.it/stazione_meteo_cascina/view_webcam.php" target="_blank" rel="noopener">Apri webcam originale ↗</a></article>
 </div></section>
 <section id="allerte"><h2>⚠️ Allerte e bollettini</h2><div class="notice"><strong>Consulta sempre le fonti ufficiali.</strong> Le informazioni sul sito hanno finalità divulgativa e non sostituiscono le comunicazioni della Protezione Civile. <a style="color:var(--cyan)" href="https://www.cfr.toscana.it/" target="_blank" rel="noopener">Centro Funzionale Regione Toscana ↗</a></div></section>
 <section><h2>📲 MeteoBientina su Telegram</h2><p class="section-sub">Segui il canale per aggiornamenti e bollettini locali.</p><a class="card linkcard" style="display:inline-block" href="https://t.me/meteobientina" target="_blank" rel="noopener">✈️ Apri @meteobientina ↗</a></section>
@@ -127,21 +138,22 @@ fetch(forecastURL).then(r=>{if(!r.ok)throw Error('forecast');return r.json()}).t
  });
  document.getElementById('forecast-status').textContent='Previsioni aggiornate dal servizio Open-Meteo';
 }).catch(()=>{document.getElementById('forecast-status').textContent='Previsioni temporaneamente non disponibili. Riprova più tardi.';});
-// Webcam Ponsacco: aggiornamento immagine ogni 5 minuti con cache-busting.
-const ponsaccoCam=document.getElementById('ponsacco-cam');
-setInterval(()=>{
- const url=new URL('https://www.iw5efr.it/webcam/ponsacco.jpg');
- url.searchParams.set('t',String(Date.now()));
- ponsaccoCam.src=url.toString();
-},5*60*1000);
-// Aggiornamento automatico immagine Pontedera ogni 30 minuti.
-const pontederaCam=document.getElementById('pontedera-cam');
-pontederaCam.addEventListener('error',()=>{document.getElementById('pontedera-status').textContent='Immagine al momento non caricabile: apri la sorgente originale.';});
-setInterval(()=>{
- const url=new URL('https://www.meteoproject.it/ftp/webcam/pontedera/pontedera.jpg');
- url.searchParams.set('t',String(Date.now()));
- pontederaCam.src=url.toString();
-},30*60*1000);
+// Aggiorna solo le immagini JPG, senza ricaricare la pagina.
+function refreshWebcam(id,url){
+ const img=document.getElementById(id);
+ if(!img)return;
+ const frame=img.closest('.webcam-frame');
+ img.addEventListener('error',()=>frame.classList.add('is-error'));
+ img.addEventListener('load',()=>frame.classList.remove('is-error'));
+ const update=()=>{
+  const address=new URL(url);
+  address.searchParams.set('t',String(Date.now()));
+  img.src=address.toString();
+ };
+ setInterval(update,id==='ponsacco-cam'?5*60*1000:30*60*1000);
+}
+refreshWebcam('ponsacco-cam','https://www.iw5efr.it/webcam/ponsacco.jpg');
+refreshWebcam('pontedera-cam','https://www.meteoproject.it/ftp/webcam/pontedera/pontedera.jpg');
 fetch('data.json?ts='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('dati assenti');return r.json()}).then(data=>{
  const d=data.current;if(!d||!d.time)return;
  set('temp',d.temp);set('humidity',d.humidity,0);set('pressure',d.pressure);set('wind',d.wind);set('gust',d.gust);set('rain',d.rain);set('rainrate',d.rainrate);
