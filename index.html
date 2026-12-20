@@ -24,6 +24,9 @@ section{padding-top:48px}section h2{font-size:26px;letter-spacing:-.6px;margin:0
 .webcam-image,.webcam-embed{display:block;width:100%;height:100%;border:0}
 .webcam-image{object-fit:cover;object-position:center center}
 .webcam-embed{background:#0b1524}
+.webcam-serra-frame{overflow:hidden}
+.webcam-serra-embed{position:absolute;top:0;left:0;width:1280px;height:720px;max-width:none;transform-origin:top left;border:0;pointer-events:none}
+
 .webcam-caption{font-size:12px;color:var(--muted);margin:12px 0;line-height:1.45}
 .webcam-link{color:var(--cyan);font-weight:650;font-size:14px;margin-top:auto;padding-top:8px}
 .webcam-error{display:none;position:absolute;inset:0;align-items:center;justify-content:center;text-align:center;padding:16px;background:#102036;color:var(--muted);font-size:13px}
@@ -73,7 +76,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;paddin
 <p class="webcam-caption">Aggiornamento immagine ogni 5 minuti.</p>
 <a class="webcam-link" href="https://www.iw5efr.it/webcam/ponsacco.jpg" target="_blank" rel="noopener">Apri webcam originale ↗</a></article>
 <article class="webcam-card"><div class="icon">⛰️</div><h3>Monte Serra</h3><p class="foot">Vista da Cascina · Meteo POP</p>
-<div class="webcam-frame"><iframe class="webcam-embed" src="https://www.meteopop.it/stazione_meteo_cascina/view_webcam.php" title="Webcam di Monte Serra da Cascina" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+<div class="webcam-frame webcam-serra-frame" id="serra-frame"><iframe class="webcam-embed webcam-serra-embed" id="serra-embed" src="https://www.meteopop.it/stazione_meteo_cascina/view_webcam.php" title="Webcam di Monte Serra da Cascina" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" scrolling="no"></iframe></div>
 <p class="webcam-caption">Anteprima in diretta dal sito Meteo POP; disponibilità gestita dalla sorgente.</p>
 <a class="webcam-link" href="https://www.meteopop.it/stazione_meteo_cascina/view_webcam.php" target="_blank" rel="noopener">Apri webcam originale ↗</a></article>
 </div></section>
@@ -138,6 +141,18 @@ fetch(forecastURL).then(r=>{if(!r.ok)throw Error('forecast');return r.json()}).t
  });
  document.getElementById('forecast-status').textContent='Previsioni aggiornate dal servizio Open-Meteo';
 }).catch(()=>{document.getElementById('forecast-status').textContent='Previsioni temporaneamente non disponibili. Riprova più tardi.';});
+// Meteo POP fornisce una pagina a dimensioni fisse: riduciamo l'intera
+// pagina dentro la card invece di mostrarne soltanto l'angolo superiore.
+function resizeSerra(){
+ const frame=document.getElementById('serra-frame');
+ const iframe=document.getElementById('serra-embed');
+ if(!frame||!iframe)return;
+ const scale=frame.clientWidth/1280;
+ iframe.style.transform='scale('+scale+')';
+}
+resizeSerra();
+window.addEventListener('resize',resizeSerra);
+if('ResizeObserver' in window)new ResizeObserver(resizeSerra).observe(document.getElementById('serra-frame'));
 // Aggiorna solo le immagini JPG, senza ricaricare la pagina.
 function refreshWebcam(id,url){
  const img=document.getElementById(id);
