@@ -58,9 +58,9 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;paddin
 <p class="foot" id="pontedera-status">Fonte: Mercato Pontedera / Meteoproject. Se l'immagine non si carica, apri la sorgente.</p>
 <p><a style="color:var(--cyan)" href="https://mercatopontedera.it/webcam/" target="_blank" rel="noopener">Apri webcam originale ↗</a></p></div>
 <div class="card"><div class="icon">🌤️</div><h3>Ponsacco</h3><p class="foot">Webcam meteo · stazione IW5EFR.</p>
-<iframe class="webcam-preview" src="https://www.iw5efr.it/web/cam-ponsacco-nord/" title="Webcam Ponsacco IW5EFR" loading="lazy" referrerpolicy="no-referrer"></iframe>
-<p class="foot">Anteprima automatica della pagina; se il gestore impedisce l'incorporamento, usa il link.</p>
-<p><a style="color:var(--cyan)" href="https://www.iw5efr.it/web/cam-ponsacco-nord/" target="_blank" rel="noopener">Apri webcam originale ↗</a></p></div>
+<a href="https://www.iw5efr.it/webcam/ponsacco.jpg" target="_blank" rel="noopener"><img class="webcam-preview webcam-image" id="ponsacco-cam" src="https://www.iw5efr.it/webcam/ponsacco.jpg" alt="Webcam meteo di Ponsacco IW5EFR" loading="lazy"></a>
+<p class="foot">Immagine diretta della webcam, aggiornata automaticamente ogni 5 minuti.</p>
+<p><a style="color:var(--cyan)" href="https://www.iw5efr.it/webcam/ponsacco.jpg" target="_blank" rel="noopener">Apri webcam originale ↗</a></p></div>
 <div class="card"><div class="icon">⛰️</div><h3>Monte Serra</h3><p class="foot">Vista sui Monti Pisani da Cascina · Meteo POP.</p>
 <div class="webcam-unavailable">📡<strong>Immagine non disponibile</strong><span>Il gestore segnala che la webcam è temporaneamente non raggiungibile.</span></div>
 <p><a style="color:var(--cyan)" href="https://www.meteopop.it/webcam-live/webcam-monte-serra-live-vista-in-tempo-reale-sui-monti-pisani-e-sulla-verruca/" target="_blank" rel="noopener">Controlla la webcam originale ↗</a></p></div>
@@ -126,6 +126,13 @@ fetch(forecastURL).then(r=>{if(!r.ok)throw Error('forecast');return r.json()}).t
  });
  document.getElementById('forecast-status').textContent='Previsioni aggiornate dal servizio Open-Meteo';
 }).catch(()=>{document.getElementById('forecast-status').textContent='Previsioni temporaneamente non disponibili. Riprova più tardi.';});
+// Webcam Ponsacco: aggiornamento immagine ogni 5 minuti con cache-busting.
+const ponsaccoCam=document.getElementById('ponsacco-cam');
+setInterval(()=>{
+ const url=new URL('https://www.iw5efr.it/webcam/ponsacco.jpg');
+ url.searchParams.set('t',String(Date.now()));
+ ponsaccoCam.src=url.toString();
+},5*60*1000);
 // Aggiornamento automatico immagine Pontedera ogni 30 minuti.
 const pontederaCam=document.getElementById('pontedera-cam');
 pontederaCam.addEventListener('error',()=>{document.getElementById('pontedera-status').textContent='Immagine al momento non caricabile: apri la sorgente originale.';});
