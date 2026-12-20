@@ -2,7 +2,7 @@
 <html lang="it"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MeteoBientina | Meteo in diretta da Bientina</title>
 <meta name="description" content="MeteoBientina: dati meteo della stazione IBIENT6 a Bientina, grafici, webcam locali e allerte ufficiali.">
-<meta name="theme-color" content="#101b2c">
+<meta name="theme-color" content="#f5f5f1">
 <style>
 :root{color-scheme:dark;--bg:#0b1524;--panel:#142238;--panel2:#192b43;--line:#294059;--white:#f4f8ff;--muted:#a5bdd1;--cyan:#6bd6f0;--yellow:#ffcf63;--blue:#8baaff}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -10%,#213e61 0,transparent 55%),var(--bg);color:var(--white);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
@@ -115,19 +115,165 @@ a:focus-visible,button:focus-visible{outline:2px solid #9de7e5;outline-offset:3p
 @media(max-width:850px){.hero{grid-template-columns:1fr;min-height:0}.hero-visual{position:absolute;right:-120px;top:15px;opacity:.18;pointer-events:none}.hero-content{max-width:100%}.nav{justify-content:center;gap:12px;padding:14px 0}.brand{margin-right:auto}.hero h1{max-width:540px}}
 @media(max-width:520px){.brand{font-size:21px}.brand small{font-size:8px}.nav{justify-content:flex-start}.nav nav{width:100%;justify-content:space-between;gap:8px;overflow-x:auto;flex-wrap:nowrap;white-space:nowrap}.nav nav a{font-size:12px}.hero{padding:30px 23px;margin-top:13px;border-radius:22px}.hero h1{font-size:46px;letter-spacing:-2.3px}.hero p{font-size:14px}.hero-actions{gap:17px}.hero-visual{right:-190px}.grid{gap:11px}.card{padding:18px}.metric-label{font-size:12px}.section-heading{align-items:flex-start}section:not(#diretta){padding-top:48px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ring-one{animation:none}.card,.webcam-card{transition:none}}
+
+/* NUOVA IDENTITA VISIVA — avorio, grafite, verde petrolio, rame */
+:root{color-scheme:light;--bg:#f4f4ef;--panel:#fff;--panel2:#f6f7f5;--line:#e2e8e4;--white:#23333a;--muted:#667981;--cyan:#127f84;--yellow:#ce8351;--blue:#497d91}
+body{background:radial-gradient(circle at 85% 2%,#dcebe5 0,transparent 35%),#f4f4ef;color:#25373b}
+header{background:#ffffffeb;border-bottom:1px solid #dfe7e5;box-shadow:0 2px 20px #354a4610}
+.brand{color:#1e3437}.brand span{color:#127f84}.brand-icon{background:linear-gradient(130deg,#2c9b95,#126b78);color:#fff!important;box-shadow:none}.brand small{color:#778984}
+nav a{color:#536b6e}nav a:hover{color:#126b78}
+.header-live{background:#eef6f1;color:#37625b;border-color:#cfe3d8}
+.live-pulse{background:#1b9b69;box-shadow:0 0 0 4px #1b9b691c}
+.hero{background:linear-gradient(105deg,#e1f1ea,#f6f4e9 65%,#f6e8d8);border:1px solid #d3e2d9;box-shadow:0 16px 38px #617d6921;min-height:360px}
+.hero::before{background:radial-gradient(ellipse at 75% 55%,#c2e1d47f,transparent 39%)}.hero::after{opacity:.08}
+.eyebrow,.section-kicker{color:#177b76}.eyebrow-line{background:#177b76}
+.hero h1{color:#1f3a3b}.hero h1 em{color:#197e79}.hero p{color:#526a69}
+.hero-btn{background:#206f70;color:#fff;box-shadow:0 7px 20px #246f702f}.hero-btn:hover{background:#145e60;color:#fff}
+.hero-link{color:#23666a}.hero-link:hover{color:#15494c}
+.status{background:#ffffffa8;border-color:#cedfd7;color:#46605e}.dot{background:#d59a50}
+.orb-ring{border-color:#438f8940}.ring-two{border-color:#438f8955}
+.orb-core{background:radial-gradient(circle at 30% 23%,#f7dfa9,#e5af78 56%,#ad805b);box-shadow:0 0 0 16px #b4d4c954,0 0 70px #83b9aa50,inset -20px -20px 50px #925b3e50}
+.orb-symbol{color:#fff8df;text-shadow:0 5px 25px #f4c38d77}.orb-label{color:#32635f}.orb-label span{color:#577876}
+section h2{color:#223a3d}.section-sub{color:#657b79}.section-outlink{color:#147b7b}
+.card,.webcam-card{background:linear-gradient(160deg,#fff,#fbfcfa);border:1px solid #e0e7e4;box-shadow:0 5px 20px #4659530e}
+.card:hover,.webcam-card:hover{border-color:#b9d1c9;box-shadow:0 7px 23px #46595318}
+.card.primary{background:#fff;border-color:#dbe5e1}
+.metric-label{color:#3f6263}.foot,.webcam-caption,.forecast-rain{color:#6b7b7f}
+.metric,.stat-value{color:#253d42}.unit{color:#678282}
+.chart text,.chart-empty{fill:#667d81}.chart polyline{stroke:#168b88}.chart line{stroke:#dbe5e3}
+.alert-head .alert-zone{color:#136f70}
+.alert-map{background:#f8faf8;border-color:#dce7e1}
+.alert-map strong{color:#304a4c}
+.alert-status{color:#576c6a}.alert-legend{color:#637573}
+.notice{background:#edf5f1;border-color:#d4e4dd;color:#4f6864}.notice strong{color:#234a47}
+.webcam-frame{border-color:#d8e2dd;background:#edf3ef}.webcam-link{color:#137d80}
+.webcam-error{background:#e8f0ed;color:#58726d}
+.stat-value{color:#294c4f}
+a:focus-visible,button:focus-visible{outline-color:#167b7a}
+footer{background:#eaf0eb;border-color:#d8e3dd;color:#59706c}
+.gauge-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.gauge-card{min-height:297px;padding:22px 18px 19px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:flex-start}
+.gauge-card .metric-label{font-size:14px;font-weight:750;color:#344b4d;justify-content:center;min-height:28px}
+.gauge-face{margin:8px auto 0;width:100%;max-width:205px}
+.gauge-svg{display:block;width:100%;height:auto;overflow:visible}
+.gauge-track{fill:none;stroke:#e5ebe8;stroke-width:11;stroke-linecap:round}
+.gauge-progress{fill:none;stroke-width:11;stroke-linecap:round;transition:stroke-dashoffset .8s ease}
+.gauge-needle{transform-origin:100px 110px;transform:rotate(-90deg);transition:transform .8s ease}
+.gauge-min,.gauge-max{fill:#81918e;font-size:12px;font-weight:650;font-family:inherit}
+.gauge-reading{margin-top:-6px;color:#213b3d;line-height:1.15;font-size:clamp(26px,2.7vw,34px);font-weight:850;font-variant-numeric:tabular-nums;letter-spacing:-.7px;white-space:nowrap}
+.gauge-unit{font-size:.46em;letter-spacing:0;font-weight:650;color:#687e7a}
+.gauge-card>.foot{margin-top:11px;font-size:12px;line-height:1.5;text-align:center}
+.gauge-timestamp{margin-top:5px!important;font-size:11px!important}
+.gauge-disclaimer{margin:13px 2px 0;font-size:12px;color:#7a8783;max-width:870px}
+@media(max-width:1000px){.gauge-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:680px){.gauge-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.gauge-card{min-height:255px;padding:15px 9px}.gauge-card .metric-label{font-size:12px}.gauge-face{max-width:173px}.gauge-reading{font-size:27px}.hero{background:linear-gradient(120deg,#e1f1ea,#f7eddd)}}
+@media(max-width:360px){.gauge-card{padding:10px 6px;min-height:225px}.gauge-reading{font-size:23px}.gauge-card>.foot{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.gauge-progress,.gauge-needle{transition:none}}
 </style></head>
 <body><header><div class="wrap nav"><a href="/" class="brand"><span class="brand-icon" aria-hidden="true">✦</span> Meteo<span>Bientina</span><small>OSSERVATORIO LOCALE</small></a><nav aria-label="Navigazione principale"><a href="#diretta">Dati live</a><a href="#grafici">Grafici</a><a href="#previsioni">Previsioni</a><a href="#webcam">Webcam</a><a href="#allerte">Allerte</a></nav><a class="header-live" href="#diretta"><span class="live-pulse"></span> Stazione IBIENT6</a></div></header>
 <main class="wrap">
 <div class="hero"><div class="hero-content"><div class="eyebrow"><span class="eyebrow-line"></span> OSSERVATORIO METEO LOCALE · TOSCANA</div><h1>Il meteo, <em>da vicino.</em></h1><p>La situazione meteorologica a Bientina, rilevata dalla stazione IBIENT6. Dati aggiornati, tendenze, webcam e allerte ufficiali in un unico posto.</p><div class="hero-actions"><a class="hero-btn" href="#diretta">Esplora i dati <span aria-hidden="true">↗</span></a><a class="hero-link" href="#webcam">Guarda le webcam →</a></div><div class="status"><span class="dot" id="status-dot"></span><span id="status-text">In attesa dei dati della stazione</span></div></div><div class="hero-visual" aria-hidden="true"><div class="orb-ring ring-one"></div><div class="orb-ring ring-two"></div><div class="orb-core"><span class="orb-symbol">☀</span></div><div class="orb-label">BIENTINA <span>43.7° N · 10.6° E</span></div></div></div>
-<section id="diretta" style="padding-top:0"><div class="section-heading"><div><div class="section-kicker">01 / OSSERVAZIONI</div><h2>Condizioni in tempo reale</h2><p class="section-sub">Misurazioni rilevate dalla stazione meteorologica IBIENT6.</p></div><a class="section-outlink" href="https://www.wunderground.com/dashboard/pws/IBIENT6" target="_blank" rel="noopener">Stazione su Weather Underground ↗</a></div><div class="grid">
-<div class="card primary"><div class="metric-label">🌡️ Temperatura esterna</div><div class="metric"><span id="temp">—</span><span class="unit"> °C</span></div><div class="foot" id="updated">Dati non ancora collegati</div></div>
-<div class="card"><div class="metric-label">💧 Umidità</div><div class="metric"><span id="humidity">—</span><span class="unit"> %</span></div><div class="foot">Umidità relativa</div></div>
-<div class="card"><div class="metric-label">🧭 Pressione</div><div class="metric"><span id="pressure">—</span><span class="unit"> hPa</span></div><div class="foot">Pressione atmosferica</div></div>
-<div class="card"><div class="metric-label">💨 Vento</div><div class="metric"><span id="wind">—</span><span class="unit"> km/h</span></div><div class="foot" id="winddir">Direzione: —</div></div>
-<div class="card"><div class="metric-label">🌪️ Raffica</div><div class="metric"><span id="gust">—</span><span class="unit"> km/h</span></div><div class="foot">Velocità massima istantanea</div></div>
-<div class="card"><div class="metric-label">🌧️ Pioggia oggi</div><div class="metric"><span id="rain">—</span><span class="unit"> mm</span></div><div class="foot">Accumulo giornaliero</div></div>
-<div class="card"><div class="metric-label">☔ Intensità pioggia</div><div class="metric"><span id="rainrate">—</span><span class="unit"> mm/h</span></div><div class="foot">Precipitazione in corso</div></div>
-</div></section>
+<section id="diretta" style="padding-top:0"><div class="section-heading"><div><div class="section-kicker">01 / OSSERVAZIONI</div><h2>La stazione in diretta</h2><p class="section-sub">Strumenti digitali e valori rilevati da IBIENT6.</p></div><a class="section-outlink" href="https://www.wunderground.com/dashboard/pws/IBIENT6" target="_blank" rel="noopener">Dati originali Weather Underground ↗</a></div>
+<div class="gauge-grid"><div class="card gauge-card" style="--gauge-color:#df8556" data-gauge="temp">
+<div class="metric-label">🌡️ Temperatura</div>
+<div class="gauge-face" role="img" aria-label="Indicatore Temperatura">
+<svg class="gauge-svg" viewBox="0 0 200 138" aria-hidden="true">
+<defs><linearGradient id="grad-temp" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="var(--gauge-color)" stop-opacity=".55"/><stop offset="100%" stop-color="var(--gauge-color)"/></linearGradient></defs>
+<path class="gauge-track" d="M 20 110 A 80 80 0 0 1 180 110"/>
+<path class="gauge-progress" d="M 20 110 A 80 80 0 0 1 180 110" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" stroke="var(--gauge-color)"/>
+<g class="gauge-needle"><line x1="100" y1="110" x2="100" y2="45" stroke="#30414c" stroke-width="2.8" stroke-linecap="round"/><circle cx="100" cy="110" r="7" fill="#30414c"/><circle cx="100" cy="110" r="3" fill="#fff"/></g>
+<text class="gauge-min" x="14" y="130">—</text><text class="gauge-max" x="186" y="130" text-anchor="end">—</text>
+</svg></div>
+<div class="gauge-reading"><span id="temp">—</span><span class="gauge-unit"> °C</span></div>
+<div class="foot">Ultima misura</div>
+<div class="foot gauge-timestamp" id="updated">Dati non ancora collegati</div>
+</div>
+<div class="card gauge-card" style="--gauge-color:#2a98a6" data-gauge="humidity">
+<div class="metric-label">💧 Umidità</div>
+<div class="gauge-face" role="img" aria-label="Indicatore Umidità">
+<svg class="gauge-svg" viewBox="0 0 200 138" aria-hidden="true">
+<defs><linearGradient id="grad-humidity" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="var(--gauge-color)" stop-opacity=".55"/><stop offset="100%" stop-color="var(--gauge-color)"/></linearGradient></defs>
+<path class="gauge-track" d="M 20 110 A 80 80 0 0 1 180 110"/>
+<path class="gauge-progress" d="M 20 110 A 80 80 0 0 1 180 110" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" stroke="var(--gauge-color)"/>
+<g class="gauge-needle"><line x1="100" y1="110" x2="100" y2="45" stroke="#30414c" stroke-width="2.8" stroke-linecap="round"/><circle cx="100" cy="110" r="7" fill="#30414c"/><circle cx="100" cy="110" r="3" fill="#fff"/></g>
+<text class="gauge-min" x="14" y="130">—</text><text class="gauge-max" x="186" y="130" text-anchor="end">—</text>
+</svg></div>
+<div class="gauge-reading"><span id="humidity">—</span><span class="gauge-unit"> %</span></div>
+<div class="foot">Umidità relativa</div>
+
+</div>
+<div class="card gauge-card" style="--gauge-color:#7c86bb" data-gauge="pressure">
+<div class="metric-label">🧭 Pressione</div>
+<div class="gauge-face" role="img" aria-label="Indicatore Pressione">
+<svg class="gauge-svg" viewBox="0 0 200 138" aria-hidden="true">
+<defs><linearGradient id="grad-pressure" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="var(--gauge-color)" stop-opacity=".55"/><stop offset="100%" stop-color="var(--gauge-color)"/></linearGradient></defs>
+<path class="gauge-track" d="M 20 110 A 80 80 0 0 1 180 110"/>
+<path class="gauge-progress" d="M 20 110 A 80 80 0 0 1 180 110" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" stroke="var(--gauge-color)"/>
+<g class="gauge-needle"><line x1="100" y1="110" x2="100" y2="45" stroke="#30414c" stroke-width="2.8" stroke-linecap="round"/><circle cx="100" cy="110" r="7" fill="#30414c"/><circle cx="100" cy="110" r="3" fill="#fff"/></g>
+<text class="gauge-min" x="14" y="130">—</text><text class="gauge-max" x="186" y="130" text-anchor="end">—</text>
+</svg></div>
+<div class="gauge-reading"><span id="pressure">—</span><span class="gauge-unit"> hPa</span></div>
+<div class="foot">Pressione atmosferica</div>
+
+</div>
+<div class="card gauge-card" style="--gauge-color:#3a9c7d" data-gauge="wind">
+<div class="metric-label">💨 Vento</div>
+<div class="gauge-face" role="img" aria-label="Indicatore Vento">
+<svg class="gauge-svg" viewBox="0 0 200 138" aria-hidden="true">
+<defs><linearGradient id="grad-wind" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="var(--gauge-color)" stop-opacity=".55"/><stop offset="100%" stop-color="var(--gauge-color)"/></linearGradient></defs>
+<path class="gauge-track" d="M 20 110 A 80 80 0 0 1 180 110"/>
+<path class="gauge-progress" d="M 20 110 A 80 80 0 0 1 180 110" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" stroke="var(--gauge-color)"/>
+<g class="gauge-needle"><line x1="100" y1="110" x2="100" y2="45" stroke="#30414c" stroke-width="2.8" stroke-linecap="round"/><circle cx="100" cy="110" r="7" fill="#30414c"/><circle cx="100" cy="110" r="3" fill="#fff"/></g>
+<text class="gauge-min" x="14" y="130">—</text><text class="gauge-max" x="186" y="130" text-anchor="end">—</text>
+</svg></div>
+<div class="gauge-reading"><span id="wind">—</span><span class="gauge-unit"> km/h</span></div>
+<div class="foot"><span id="winddir">Direzione: —</span></div>
+
+</div>
+<div class="card gauge-card" style="--gauge-color:#ba8352" data-gauge="gust">
+<div class="metric-label">🌪️ Raffiche</div>
+<div class="gauge-face" role="img" aria-label="Indicatore Raffiche">
+<svg class="gauge-svg" viewBox="0 0 200 138" aria-hidden="true">
+<defs><linearGradient id="grad-gust" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="var(--gauge-color)" stop-opacity=".55"/><stop offset="100%" stop-color="var(--gauge-color)"/></linearGradient></defs>
+<path class="gauge-track" d="M 20 110 A 80 80 0 0 1 180 110"/>
+<path class="gauge-progress" d="M 20 110 A 80 80 0 0 1 180 110" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" stroke="var(--gauge-color)"/>
+<g class="gauge-needle"><line x1="100" y1="110" x2="100" y2="45" stroke="#30414c" stroke-width="2.8" stroke-linecap="round"/><circle cx="100" cy="110" r="7" fill="#30414c"/><circle cx="100" cy="110" r="3" fill="#fff"/></g>
+<text class="gauge-min" x="14" y="130">—</text><text class="gauge-max" x="186" y="130" text-anchor="end">—</text>
+</svg></div>
+<div class="gauge-reading"><span id="gust">—</span><span class="gauge-unit"> km/h</span></div>
+<div class="foot">Velocità massima istantanea</div>
+
+</div>
+<div class="card gauge-card" style="--gauge-color:#4b88ad" data-gauge="rain">
+<div class="metric-label">🌧️ Pioggia oggi</div>
+<div class="gauge-face" role="img" aria-label="Indicatore Pioggia oggi">
+<svg class="gauge-svg" viewBox="0 0 200 138" aria-hidden="true">
+<defs><linearGradient id="grad-rain" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="var(--gauge-color)" stop-opacity=".55"/><stop offset="100%" stop-color="var(--gauge-color)"/></linearGradient></defs>
+<path class="gauge-track" d="M 20 110 A 80 80 0 0 1 180 110"/>
+<path class="gauge-progress" d="M 20 110 A 80 80 0 0 1 180 110" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" stroke="var(--gauge-color)"/>
+<g class="gauge-needle"><line x1="100" y1="110" x2="100" y2="45" stroke="#30414c" stroke-width="2.8" stroke-linecap="round"/><circle cx="100" cy="110" r="7" fill="#30414c"/><circle cx="100" cy="110" r="3" fill="#fff"/></g>
+<text class="gauge-min" x="14" y="130">—</text><text class="gauge-max" x="186" y="130" text-anchor="end">—</text>
+</svg></div>
+<div class="gauge-reading"><span id="rain">—</span><span class="gauge-unit"> mm</span></div>
+<div class="foot">Accumulo giornaliero</div>
+
+</div>
+<div class="card gauge-card" style="--gauge-color:#8f82b4" data-gauge="rainrate">
+<div class="metric-label">☔ Intensità pioggia</div>
+<div class="gauge-face" role="img" aria-label="Indicatore Intensità pioggia">
+<svg class="gauge-svg" viewBox="0 0 200 138" aria-hidden="true">
+<defs><linearGradient id="grad-rainrate" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="var(--gauge-color)" stop-opacity=".55"/><stop offset="100%" stop-color="var(--gauge-color)"/></linearGradient></defs>
+<path class="gauge-track" d="M 20 110 A 80 80 0 0 1 180 110"/>
+<path class="gauge-progress" d="M 20 110 A 80 80 0 0 1 180 110" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" stroke="var(--gauge-color)"/>
+<g class="gauge-needle"><line x1="100" y1="110" x2="100" y2="45" stroke="#30414c" stroke-width="2.8" stroke-linecap="round"/><circle cx="100" cy="110" r="7" fill="#30414c"/><circle cx="100" cy="110" r="3" fill="#fff"/></g>
+<text class="gauge-min" x="14" y="130">—</text><text class="gauge-max" x="186" y="130" text-anchor="end">—</text>
+</svg></div>
+<div class="gauge-reading"><span id="rainrate">—</span><span class="gauge-unit"> mm/h</span></div>
+<div class="foot">Precipitazioni in corso</div>
+
+</div></div>
+<p class="gauge-disclaimer">Le scale degli strumenti sono indicative e servono alla lettura visiva, non rappresentano soglie di allerta meteorologica. I valori riportati sono le misure effettive della stazione.</p>
+</section>
 <section id="grafici"><h2>📈 Grafici meteo</h2><p class="section-sub">Andamento delle ultime 24 ore, basato sui dati campionati dalla stazione IBIENT6.</p>
 <div class="chart-grid">
 <div class="card chart-card"><div class="metric-label">🌡️ Temperatura · °C</div><svg id="chart-temp" class="chart" viewBox="0 0 700 220" role="img" aria-label="Grafico temperatura nelle ultime 24 ore"></svg></div>
@@ -284,9 +430,25 @@ fetch('allerte.json?t='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw E
  });
  maps.hidden=false;
 }).catch(()=>{document.getElementById('alert-status').textContent='Bollettino non ancora sincronizzato: consulta il Centro Funzionale Regionale per gli avvisi in vigore.';});
+// Scale grafiche indicative, non soglie meteo ufficiali.
+const gaugeScales={temp:[-10,45],humidity:[0,100],pressure:[950,1050],wind:[0,100],gust:[0,120],rain:[0,100],rainrate:[0,60]};
+function updateGauges(data){
+ for(const [key,[min,max]] of Object.entries(gaugeScales)){
+  const card=document.querySelector('[data-gauge="'+key+'"]');
+  if(!card)continue;
+  const value=data[key],valid=typeof value==='number'&&Number.isFinite(value);
+  const fraction=valid?Math.max(0,Math.min(1,(value-min)/(max-min))):0;
+  card.querySelector('.gauge-progress').style.strokeDashoffset=String(100-100*fraction);
+  card.querySelector('.gauge-needle').style.transform='rotate('+(-90+180*fraction)+'deg)';
+  card.querySelector('.gauge-min').textContent=String(min);
+  card.querySelector('.gauge-max').textContent=String(max);
+  card.querySelector('.gauge-face').setAttribute('aria-label',key+': '+(valid?value:'dato non disponibile'));
+ }
+}
 fetch('data.json?ts='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('dati assenti');return r.json()}).then(data=>{
  const d=data.current;if(!d||!d.time)return;
  set('temp',d.temp);set('humidity',d.humidity,0);set('pressure',d.pressure);set('wind',d.wind);set('gust',d.gust);set('rain',d.rain);set('rainrate',d.rainrate);
+ updateGauges(d);
  document.getElementById('winddir').textContent='Direzione: '+(typeof d.winddir==='number'?d.winddir+'°':'—');
  const t=new Date(d.time),mins=(Date.now()-t.getTime())/60000;
  document.getElementById('updated').textContent='Ultima rilevazione: '+t.toLocaleString('it-IT',{timeZone:'Europe/Rome',dateStyle:'short',timeStyle:'short'});
