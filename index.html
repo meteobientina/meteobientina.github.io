@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MeteoBientina | Meteo in diretta da Bientina</title>
+<meta name="description" content="MeteoBientina: dati meteo della stazione IBIENT6 a Bientina, grafici, webcam locali e allerte ufficiali.">
+<meta name="theme-color" content="#101b2c">
+<style>
+:root{color-scheme:dark;--bg:#0b1524;--panel:#142238;--panel2:#192b43;--line:#294059;--white:#f4f8ff;--muted:#a5bdd1;--cyan:#6bd6f0;--yellow:#ffcf63;--blue:#8baaff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -10%,#213e61 0,transparent 55%),var(--bg);color:var(--white);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}.wrap{max-width:1180px;padding:0 22px;margin:auto}
+header{border-bottom:1px solid #ffffff1a;background:#0d1a2bcc;backdrop-filter:blur(16px);position:sticky;top:0;z-index:5}
+.nav{min-height:77px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.brand{font-size:23px;font-weight:850;letter-spacing:-.7px}.brand span{color:var(--cyan)}nav{display:flex;gap:23px;flex-wrap:wrap;color:var(--muted);font-size:14px}nav a:hover{color:white}
+main{padding-bottom:72px}.hero{padding:53px 0 28px}.eyebrow{letter-spacing:2px;text-transform:uppercase;color:var(--cyan);font-size:12px;font-weight:800}.hero h1{font-size:clamp(34px,6vw,65px);letter-spacing:-2px;line-height:1.07;margin:12px 0 12px}.hero p{margin:0;color:var(--muted);max-width:680px}
+.status{margin-top:24px;display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:50px;padding:8px 14px;background:#ffffff0b;font-size:13px;color:var(--muted)}.dot{width:9px;height:9px;background:var(--yellow);border-radius:50%}.dot.ok{background:#53d9a1}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}.card{background:linear-gradient(145deg,#172940,#111e31);border:1px solid var(--line);border-radius:20px;padding:24px;min-width:0}
+.card.primary{grid-column:span 2;background:linear-gradient(125deg,#224866,#17263e)}.metric-label{color:var(--muted);font-size:14px;display:flex;align-items:center;gap:9px}.metric{font-size:clamp(29px,3.8vw,48px);font-weight:770;letter-spacing:-1.6px;margin:9px 0 2px;font-variant-numeric:tabular-nums}
+.primary .metric{font-size:clamp(55px,7vw,87px)}.unit{font-size:.46em;color:#d3e6f4;letter-spacing:0}.foot{font-size:13px;color:var(--muted)}
+section{padding-top:48px}section h2{font-size:26px;letter-spacing:-.6px;margin:0 0 18px}.section-sub{color:var(--muted);margin:-8px 0 22px}.cols{display:grid;grid-template-columns:2fr 1fr;gap:16px}
+.chart{width:100%;height:220px;display:block}.chart text{fill:var(--muted);font:12px system-ui}.chart polyline{fill:none;stroke:var(--cyan);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.chart line{stroke:#3a5368;stroke-dasharray:3 7}
+.linkcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.linkcard{display:block;transition:transform .15s}.linkcard:hover{transform:translateY(-3px);text-decoration:none}.linkcard .icon{font-size:31px}.linkcard h3{margin:12px 0 5px}.linkcard p{margin:0;color:var(--muted);font-size:14px}
+.notice{padding:18px 22px;border:1px solid var(--line);border-radius:16px;background:#142238;color:var(--muted)}.notice strong{color:white}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;padding:24px 0}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cols{grid-template-columns:1fr}.linkcards{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.grid{grid-template-columns:1fr 1fr;gap:10px}.card{padding:17px;border-radius:15px}.card.primary{grid-column:span 2}.metric{font-size:29px}.nav{padding:15px 0}nav{gap:12px}.linkcards{grid-template-columns:1fr}.hero{padding-top:35px}}
+</style></head>
+<body><header><div class="wrap nav"><a href="/" class="brand">☁ Meteo<span>Bientina</span></a><nav><a href="#diretta">Diretta</a><a href="#grafici">Grafici</a><a href="#webcam">Webcam</a><a href="#allerte">Allerte</a></nav></div></header>
+<main class="wrap">
+<div class="hero"><div class="eyebrow">Stazione meteorologica IBIENT6 · Bientina (Pisa)</div><h1>Il meteo di Bientina.<br>In tempo reale.</h1><p>Osservazioni dalla stazione meteo locale, andamento delle ultime 24 ore e collegamenti alle webcam dei dintorni.</p><div class="status"><span class="dot" id="status-dot"></span><span id="status-text">In attesa dei dati della stazione</span></div></div>
+<section id="diretta" style="padding-top:0"><div class="grid">
+<div class="card primary"><div class="metric-label">🌡️ Temperatura esterna</div><div class="metric"><span id="temp">—</span><span class="unit"> °C</span></div><div class="foot" id="updated">Dati non ancora collegati</div></div>
+<div class="card"><div class="metric-label">💧 Umidità</div><div class="metric"><span id="humidity">—</span><span class="unit"> %</span></div><div class="foot">Umidità relativa</div></div>
+<div class="card"><div class="metric-label">🧭 Pressione</div><div class="metric"><span id="pressure">—</span><span class="unit"> hPa</span></div><div class="foot">Pressione atmosferica</div></div>
+<div class="card"><div class="metric-label">💨 Vento</div><div class="metric"><span id="wind">—</span><span class="unit"> km/h</span></div><div class="foot" id="winddir">Direzione: —</div></div>
+<div class="card"><div class="metric-label">🌪️ Raffica</div><div class="metric"><span id="gust">—</span><span class="unit"> km/h</span></div><div class="foot">Velocità massima istantanea</div></div>
+<div class="card"><div class="metric-label">🌧️ Pioggia oggi</div><div class="metric"><span id="rain">—</span><span class="unit"> mm</span></div><div class="foot">Accumulo giornaliero</div></div>
+<div class="card"><div class="metric-label">☔ Intensità pioggia</div><div class="metric"><span id="rainrate">—</span><span class="unit"> mm/h</span></div><div class="foot">Precipitazione in corso</div></div>
+</div></section>
+<section id="grafici"><h2>📈 Andamento meteorologico</h2><p class="section-sub">Temperatura rilevata nelle ultime 24 ore, quando disponibile.</p>
+<div class="cols"><div class="card"><div class="metric-label">Temperatura · ultime 24 ore</div><svg id="tempchart" class="chart" viewBox="0 0 700 220" role="img" aria-label="Grafico temperature delle ultime 24 ore"><text x="25" y="115">Lo storico sarà disponibile dopo l'attivazione dei dati.</text></svg></div>
+<div class="card"><div class="metric-label">📡 La stazione</div><h3>Weather Underground IBIENT6</h3><p class="foot">Dati trasmessi dalla stazione meteo di Bientina. Se i dati risultano assenti o datati, consultare la data dell'ultima rilevazione.</p><p><a style="color:var(--cyan)" href="https://www.wunderground.com/dashboard/pws/IBIENT6" target="_blank" rel="noopener">Apri Weather Underground ↗</a></p></div></div></section>
+<section id="webcam"><h2>📷 Webcam dei dintorni</h2><p class="section-sub">Collegamenti a webcam di terzi: disponibilità e aggiornamenti dipendono dai rispettivi gestori.</p>
+<div class="linkcards"><a class="card linkcard" href="https://www.meteopop.it/webcam-live/webcam-monte-serra-live-vista-in-tempo-reale-sui-monti-pisani-e-sulla-verruca/" target="_blank" rel="noopener"><div class="icon">⛰️</div><h3>Monte Serra</h3><p>Vista sui Monti Pisani · webcam esterna ↗</p></a>
+<a class="card linkcard" href="https://mercatopontedera.it/webcam/" target="_blank" rel="noopener"><div class="icon">🏙️</div><h3>Pontedera</h3><p>Webcam cittadina · sito esterno ↗</p></a>
+<a class="card linkcard" href="https://www.iw5efr.it/web/webcam/" target="_blank" rel="noopener"><div class="icon">🌤️</div><h3>Ponsacco</h3><p>Webcam locale · sito esterno ↗</p></a></div></section>
+<section id="allerte"><h2>⚠️ Allerte e bollettini</h2><div class="notice"><strong>Consulta sempre le fonti ufficiali.</strong> Le informazioni sul sito hanno finalità divulgativa e non sostituiscono le comunicazioni della Protezione Civile. <a style="color:var(--cyan)" href="https://www.cfr.toscana.it/" target="_blank" rel="noopener">Centro Funzionale Regione Toscana ↗</a></div></section>
+<section><h2>📲 MeteoBientina su Telegram</h2><p class="section-sub">Segui il canale per aggiornamenti e bollettini locali.</p><a class="card linkcard" style="display:inline-block" href="https://t.me/meteobientina" target="_blank" rel="noopener">✈️ Apri @meteobientina ↗</a></section>
+</main><footer><div class="wrap">© <span id="year"></span> MeteoBientina · Dati IBIENT6 · Sito informativo indipendente</div></footer>
+<script>
+document.getElementById('year').textContent=new Date().getFullYear();
+function number(v,dec=1){return typeof v==='number'&&Number.isFinite(v)?v.toLocaleString('it-IT',{minimumFractionDigits:dec,maximumFractionDigits:dec}):'—'}
+function set(id,v,d=1){document.getElementById(id).textContent=number(v,d)}
+function draw(history){
+ const svg=document.getElementById('tempchart');
+ const now=Date.now();const list=(Array.isArray(history)?history:[]).filter(p=>p&&Number.isFinite(p.temp)&&Date.parse(p.time)>now-86400000).sort((a,b)=>Date.parse(a.time)-Date.parse(b.time));
+ if(list.length<2)return;const vals=list.map(p=>p.temp),min=Math.floor(Math.min(...vals)-1),max=Math.ceil(Math.max(...vals)+1),range=Math.max(max-min,1),x0=48,y0=20,w=620,h=165;
+ const coords=list.map(p=>[(x0+((Date.parse(p.time)-(now-86400000))/86400000)*w).toFixed(1),(y0+(max-p.temp)/range*h).toFixed(1)].join(',')).join(' ');
+ svg.innerHTML='<line x1="48" x2="668" y1="20" y2="20"/><line x1="48" x2="668" y1="103" y2="103"/><line x1="48" x2="668" y1="185" y2="185"/><text x="5" y="24">'+max+'°</text><text x="5" y="107">'+number((max+min)/2,0)+'°</text><text x="5" y="189">'+min+'°</text><text x="48" y="211">24 ore fa</text><text x="627" y="211">Adesso</text><polyline points="'+coords+'"/>';
+}
+fetch('data.json?ts='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('dati assenti');return r.json()}).then(data=>{
+ const d=data.current;if(!d||!d.time)return;
+ set('temp',d.temp);set('humidity',d.humidity,0);set('pressure',d.pressure);set('wind',d.wind);set('gust',d.gust);set('rain',d.rain);set('rainrate',d.rainrate);
+ document.getElementById('winddir').textContent='Direzione: '+(typeof d.winddir==='number'?d.winddir+'°':'—');
+ const t=new Date(d.time),mins=(Date.now()-t.getTime())/60000;
+ document.getElementById('updated').textContent='Ultima rilevazione: '+t.toLocaleString('it-IT',{timeZone:'Europe/Rome',dateStyle:'short',timeStyle:'short'});
+ document.getElementById('status-text').textContent=mins>=0&&mins<35?'Stazione online · dati aggiornati':'Ultimi dati disponibili · potrebbero non essere recenti';
+ if(mins>=0&&mins<35)document.getElementById('status-dot').classList.add('ok');
+ draw(data.history);
+}).catch(()=>{document.getElementById('status-text').textContent='Dati in attesa di configurazione';});
+</script></body></html>
