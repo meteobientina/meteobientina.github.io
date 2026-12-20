@@ -1,0 +1,94 @@
+#!/usr/bin/env python3
+"""Aggiorna dati pubblici MeteoBientina da Weather Underground PWS API.
+
+Non stampare mai la chiave API; non aggiungerla al repository.
+"""
+import json
+import os
+import pathlib
+import sys
+import urllib.parse
+import urllib.request
+from datetime import datetime, timezone, timedelta
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+OUT = ROOT / "data.json"
+KEY = os.environ.get("WU_API_KEY", "").strip()
+STATION = "IBIENT6"
+
+def get(url_path):
+    query = urllib.parse.urlencode({
+        "stationId": STATION, "format": "json", "units": "m",
+        "apiKey": KEY
+    })
+    url = f"https://api.weather.com/v2/pws/{url_path}?{query}"
+    req = urllib.request.Request(url, headers={"User-Agent": "MeteoBientina/1.0"})
+    with urllib.request.urlopen(req, timeout=25) as resp:
+        return json.load(resp)
+
+def numeric(value):
+    return float(value) if isinstance(value, (int, float)) and not isinstance(value, bool) else None
+
+def main():
+    if not KEY:
+        print("WU_API_KEY non configurata; nessun aggiornamento.")
+        return 0
+    try:
+        payload = get("observations/current")
+        observations = payload.get("observations") or []
+        if not observations:
+            print("WU non ha fornito osservazioni attuali; mantengo i dati precedenti.")
+            return 0
+        row = observations[0]
+        metric = row.get("metric") or {}
+        time = row.get("obsTimeUtc")
+        if not time:
+            print("Osservazione priva di timestamp; nessuna modifica.")
+            return 0
+        current = {
+            "time": time,
+            "temp": numeric(metric.get("temp")),
+            "humidity": numeric(row.get("humidity")),
+            "pressure": numeric(metric.get("pressure")),
+            "wind": numeric(metric.get("windSpeed")),
+            "gust": numeric(metric.get("windGust")),
+            "winddir": numeric(row.get("winddir")),
+            "rain": numeric(metric.get("precipTotal")),
+            "rainrate": numeric(metric.get("precipRate"))
+        }
+        try:
+            old = json.loads(OUT.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            old = {}
+        cutoff = datetime.now(timezone.utc) - timedelta(hours=24)
+        history = {}
+        for record in old.get("history", []):
+            try:
+                dt = datetime.fromisoformat(record["time"].replace("Z", "+00:00"))
+                if dt >= cutoff and numeric(record.get("temp")) is not None:
+                    history[record["time"]] = {
+                        "time": record["time"], "temp": numeric(record["temp"])
+                    }
+            except (TypeError, ValueError, KeyError, AttributeError):
+                continue
+        if current["temp"] is not None:
+            history[time] = {"time": time, "temp": current["temp"]}
+        result = {
+            "station": STATION, "current": current,
+            "history": sorted(history.values(), key=lambda p:p["time"])
+        }
+        # JSON non include dati sensibili o API key
+        content = json.dumps(result, indent=2, ensure_ascii=False) + "\n"
+        if OUT.exists() and OUT.read_text(encoding="utf-8") == content:
+            print("Nessuna variazione dei dati.")
+            return 0
+        OUT.write_text(content, encoding="utf-8")
+        print("Dati aggiornati correttamente.")
+        return 0
+    except Exception as exc:
+        # Non includere URL o dettagli potenzialmente sensibili negli output
+        print("Aggiornamento Weather Underground fallito:", type(exc).__name__)
+        return 1
+
+if __name__ == "__main__":
+    sys.exit(main())
