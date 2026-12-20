@@ -261,6 +261,12 @@ footer{background:#eaf0eb;border-color:#d8e3dd;color:#59706c}
 .forecast-temps span{font-size:20px;color:#53849b}
 .forecast-day-pro .forecast-rain{font-size:11px;line-height:1.4;margin-top:auto;padding-top:5px}
 @media(max-width:520px){.forecast-day-pro{min-height:220px}.lamma-tag{font-size:10px}}
+
+.footer-inner{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.visit-counter{display:flex;align-items:center;gap:9px;color:#637c77;font-size:10px;font-weight:800;letter-spacing:1.05px}
+.visit-icon{font-size:15px;color:#2c837c}
+.visit-counter img{display:block;width:116px;height:22px;border:0;border-radius:4px;object-fit:contain}
+@media(max-width:520px){.footer-inner{justify-content:center;text-align:center}.visit-counter{justify-content:center}}
 </style></head>
 <body><header><div class="wrap nav"><a href="/" class="brand"><span class="brand-icon" aria-hidden="true">✦</span> Meteo<span>Bientina</span><small>OSSERVATORIO LOCALE</small></a><nav aria-label="Navigazione principale"><a href="#diretta">Dati live</a><a href="#grafici">Grafici</a><a href="#previsioni">Previsioni</a><a href="#webcam">Webcam</a><a href="#allerte">Allerte</a></nav><a class="header-live" href="#diretta"><span class="live-pulse"></span> Stazione IBIENT6</a></div></header>
 <main class="wrap">
@@ -411,7 +417,7 @@ footer{background:#eaf0eb;border-color:#d8e3dd;color:#59706c}
 <div class="notice" style="margin-top:16px"><strong>Fonte ufficiale e sicurezza.</strong> Le informazioni riprodotte hanno finalità divulgativa e non sostituiscono gli avvisi della Protezione Civile o del Comune. Per emergenze chiama il 112. <a style="color:var(--cyan)" href="https://www.cfr.toscana.it/" target="_blank" rel="noopener">Consulta il CFR Toscana ↗</a></div>
 </section>
 <section><h2>📲 MeteoBientina su Telegram</h2><p class="section-sub">Segui il canale per aggiornamenti e bollettini locali.</p><a class="card linkcard" style="display:inline-block" href="https://t.me/meteobientina" target="_blank" rel="noopener">✈️ Apri @meteobientina ↗</a></section>
-</main><footer><div class="wrap">© <span id="year"></span> MeteoBientina · Dati IBIENT6 · Sito informativo indipendente</div></footer>
+</main><footer><div class="wrap footer-inner"><div>© <span id="year"></span> MeteoBientina · Dati IBIENT6 · Sito informativo indipendente</div><div class="visit-counter" aria-label="Contatore visualizzazioni del sito"><span class="visit-icon" aria-hidden="true">◉</span><span class="visit-label">VISUALIZZAZIONI</span><img src="https://hits.sh/meteobientina.github.io.svg?view=total&style=flat-square&label=visite&color=187570&labelColor=294c4a" width="116" height="22" alt="Numero totale di visualizzazioni di MeteoBientina" decoding="async" referrerpolicy="no-referrer"></div></div></footer>
 <script>
 document.getElementById('year').textContent=new Date().getFullYear();
 function number(v,dec=1){return typeof v==='number'&&Number.isFinite(v)?v.toLocaleString('it-IT',{minimumFractionDigits:dec,maximumFractionDigits:dec}):'—'}
