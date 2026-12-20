@@ -60,19 +60,22 @@ def main():
             old = json.loads(OUT.read_text(encoding="utf-8"))
         except (OSError, ValueError):
             old = {}
-        cutoff = datetime.now(timezone.utc) - timedelta(hours=24)
+        # Storico delle ultime 48 ore: serve a mostrare le ultime 24 ore
+        # e statistiche parziali della giornata in fuso Europe/Rome.
+        cutoff = datetime.now(timezone.utc) - timedelta(hours=48)
         history = {}
+        fields = ("temp", "humidity", "pressure", "wind", "gust", "rain", "rainrate")
         for record in old.get("history", []):
             try:
                 dt = datetime.fromisoformat(record["time"].replace("Z", "+00:00"))
-                if dt >= cutoff and numeric(record.get("temp")) is not None:
+                if dt >= cutoff:
                     history[record["time"]] = {
-                        "time": record["time"], "temp": numeric(record["temp"])
+                        "time": record["time"],
+                        **{field: numeric(record.get(field)) for field in fields}
                     }
             except (TypeError, ValueError, KeyError, AttributeError):
                 continue
-        if current["temp"] is not None:
-            history[time] = {"time": time, "temp": current["temp"]}
+        history[time] = {"time": time, **{field: current[field] for field in fields}}
         result = {
             "station": STATION, "current": current,
             "history": sorted(history.values(), key=lambda p:p["time"])
