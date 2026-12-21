@@ -10,7 +10,7 @@ const STORE_KEY = "station:IBIENT6:rolling";
 const HISTORY_MS = 30 * 24 * 60 * 60 * 1000;
 const HIGH_RES_MS = 48 * 60 * 60 * 1000;
 const FIELDS = ["temp", "humidity", "pressure", "wind", "gust", "rain", "rainrate", "solar", "uv"];
-const ALLOW_ORIGIN = "https://meteobientina.github.io";
+const ALLOWED_ORIGINS = new Set(["https://meteobientina.github.io", "https://iz5rkl.github.io"]);
 
 function numberOrNull(value) {
   return typeof value === "number" && Number.isFinite(value) ? value : null;
@@ -30,6 +30,8 @@ function fromWU(row) {
     winddir: numberOrNull(row.winddir),
     rain: numberOrNull(m.precipTotal),
     rainrate: numberOrNull(m.precipRate),
+    dew: numberOrNull(m.dewpt),
+    qc: numberOrNull(row.qcStatus),
     solar: numberOrNull(row.solarRadiation),
     uv: numberOrNull(row.uv)
   };
@@ -124,9 +126,10 @@ async function refresh(env) {
   console.log("Stored fresh observation:", current.time, "history samples:", result.history.length);
 }
 
-function cors() {
+function cors(request) {
+  const origin = request.headers.get("Origin");
   return {
-    "Access-Control-Allow-Origin": ALLOW_ORIGIN,
+    ...(ALLOWED_ORIGINS.has(origin) ? { "Access-Control-Allow-Origin": origin } : {}),
     "Access-Control-Allow-Methods": "GET, OPTIONS",
     "Access-Control-Allow-Headers": "Content-Type",
     "Vary": "Origin"
@@ -140,15 +143,15 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (request.method === "OPTIONS") {
-      return new Response(null, { status: 204, headers: cors() });
+      return new Response(null, { status: 204, headers: cors(request) });
     }
     if (request.method !== "GET") return new Response("Method not allowed", { status: 405 });
     if (url.pathname !== "/data") {
       return new Response("MeteoBientina data API. Open /data", { status: 200, headers: { "Content-Type": "text/plain; charset=utf-8" } });
     }
-    if (!env.WEATHER_KV) return new Response(JSON.stringify({ error: "KV not configured" }), { status: 503, headers: { ...cors(), "Content-Type": "application/json" } });
+    if (!env.WEATHER_KV) return new Response(JSON.stringify({ error: "KV not configured" }), { status: 503, headers: { ...cors(request), "Content-Type": "application/json" } });
     const data = await env.WEATHER_KV.get(STORE_KEY);
-    if (!data) return new Response(JSON.stringify({ error: "No weather observations yet" }), { status: 503, headers: { ...cors(), "Content-Type": "application/json" } });
-    return new Response(data, { headers: { ...cors(), "Content-Type": "application/json; charset=utf-8", "Cache-Control": "public, max-age=60" } });
+    if (!data) return new Response(JSON.stringify({ error: "No weather observations yet" }), { status: 503, headers: { ...cors(request), "Content-Type": "application/json" } });
+    return new Response(data, { headers: { ...cors(request), "Content-Type": "application/json; charset=utf-8", "Cache-Control": "public, max-age=60" } });
   }
 };
