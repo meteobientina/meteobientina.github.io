@@ -15,6 +15,7 @@ from pathlib import Path
 SOURCE = "https://cfr.toscana.it/index.php/supports/scripts/bollettini/gprs/monitoraggio/index.php?IDS=20&IDSS=76"
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "allerte.json"
+MAP_DIR = ROOT / "assets" / "allerte"
 
 class Parser(HTMLParser):
     def __init__(self):
@@ -53,18 +54,26 @@ def main():
             continue
         try:
             with urlopen(Request(src,headers={"User-Agent":"MeteoBientina/1.0"}),timeout=15) as resp:
-                header=resp.read(24)
+                image_bytes=resp.read(2_000_001)
+            if not (24<=len(image_bytes)<=2_000_000):continue
+            header=image_bytes[:24]
             if header[:8]!=b"\x89PNG\r\n\x1a\n":continue
             w=int.from_bytes(header[16:20],"big")
             h=int.from_bytes(header[20:24],"big")
             if not (180<=w<=1500 and 160<=h<=1500):continue
         except Exception:
             continue
-        images.append(src)
+        images.append(image_bytes)
         if len(images)==2: break
     if len(images)!=2:
         raise ValueError("Impossibile identificare entrambe le mappe ufficiali")
-    data={"source":SOURCE,"retrieved_at":datetime.now(timezone.utc).isoformat(),"emission":emitted,"maps":images,"zone":"A4","zone_name":"Valdarno Inferiore"}
+    # Salva le mappe come file statici sullo stesso dominio GitHub Pages:
+    # gli URL temporanei /tmp_cfr/ vengono rimossi dal server di origine.
+    MAP_DIR.mkdir(parents=True,exist_ok=True)
+    filenames=["mappa-1.png","mappa-2.png"]
+    for filename, image_bytes in zip(filenames, images):
+        (MAP_DIR / filename).write_bytes(image_bytes)
+    data={"source":SOURCE,"retrieved_at":datetime.now(timezone.utc).isoformat(),"emission":emitted,"maps":["assets/allerte/"+name for name in filenames],"zone":"A4","zone_name":"Valdarno Inferiore"}
     encoded=json.dumps(data,ensure_ascii=False,indent=2)+"\n"
     if not OUT.exists() or OUT.read_text(encoding="utf-8")!=encoded:
         OUT.write_text(encoded,encoding="utf-8")
