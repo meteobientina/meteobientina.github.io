@@ -663,13 +663,17 @@ fetch('allerte.json?t='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw E
  status.textContent='Emissione CFR: '+(a.emission||'data non specificata')+' · Sincronizzazione: '+updated+'.';
  const maps=document.getElementById('alert-maps');
  a.maps.forEach((url,i)=>{
-  const u=new URL(url);
-  if(u.protocol!=='https:'||!['cfr.toscana.it','www.cfr.toscana.it'].includes(u.hostname))throw Error('fonte mappa non valida');
+  const u=new URL(url,window.location.href);
+  const local=u.origin===window.location.origin&&u.pathname.startsWith('/assets/allerte/');
+  const official=u.protocol==='https:'&&['cfr.toscana.it','www.cfr.toscana.it'].includes(u.hostname);
+  if(!local&&!official)throw Error('fonte mappa non valida');
   const img=document.getElementById('alert-img-'+i);
-  img.addEventListener('error',()=>{img.style.display='none';status.textContent='Una mappa non è più disponibile sul server CFR: consulta il bollettino ufficiale.';});
-  img.src=u.href;
+  img.style.display='';
+  img.onerror=()=>{img.style.display='none';status.textContent='Una mappa ufficiale non è disponibile. Consulta il bollettino CFR aggiornato.';};
+  img.onload=()=>{img.style.display='block';};
+  img.src=u.href+(local?'?v='+encodeURIComponent(a.retrieved_at):'');
   document.getElementById('alert-link-'+i).href=a.source;
-  document.getElementById('alert-title-'+i).textContent=i===0?'Mappa ufficiale · oggi':'Mappa ufficiale · domani';
+  document.getElementById('alert-title-'+i).textContent=i===0?'Mappa ufficiale · prima giornata':'Mappa ufficiale · seconda giornata';
  });
  maps.hidden=false;
 }).catch(()=>{document.getElementById('alert-status').textContent='Bollettino non ancora sincronizzato: consulta il Centro Funzionale Regionale per gli avvisi in vigore.';});
