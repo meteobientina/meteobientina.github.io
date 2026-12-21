@@ -24,8 +24,9 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add allerte.json
+          git add allerte.json assets/allerte/mappa-1.png assets/allerte/mappa-2.png
           if ! git diff --cached --quiet; then
             git commit -m "Aggiorna bollettino allerte CFR Toscana"
+            git pull --rebase origin main
             git push
           fi
