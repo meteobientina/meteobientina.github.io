@@ -1,10 +1,10 @@
 {
   "source": "https://cfr.toscana.it/index.php/supports/scripts/bollettini/gprs/monitoraggio/index.php?IDS=20&IDSS=76",
-  "retrieved_at": "2026-12-21T08:31:19.281331+00:00",
-  "emission": "Domenica, 20 Dicembre 2026 , ore 13.07",
+  "retrieved_at": "2026-12-21T12:49:33.782246+00:00",
+  "emission": "Lunedì, 21 Dicembre 2026 , ore 12.45",
   "maps": [
-    "https://www.cfr.toscana.it/tmp_cfr/a32058cd7b892a106429e56e4dcbc7b8.png",
-    "https://www.cfr.toscana.it/tmp_cfr/b21acd0963657b64ad25795d0e476a41.png"
+    "assets/allerte/mappa-1.png",
+    "assets/allerte/mappa-2.png"
   ],
   "zone": "A4",
   "zone_name": "Valdarno Inferiore"
