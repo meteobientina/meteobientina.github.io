@@ -63,7 +63,9 @@ def main():
             "gust": numeric(metric.get("windGust")),
             "winddir": numeric(row.get("winddir")),
             "rain": numeric(metric.get("precipTotal")),
-            "rainrate": numeric(metric.get("precipRate"))
+            "rainrate": numeric(metric.get("precipRate")),
+            "solar": numeric(row.get("solarRadiation")),
+            "uv": numeric(row.get("uv"))
         }
         try:
             old = json.loads(OUT.read_text(encoding="utf-8"))
@@ -73,7 +75,7 @@ def main():
         # e statistiche parziali della giornata in fuso Europe/Rome.
         cutoff = datetime.now(timezone.utc) - timedelta(hours=48)
         history = {}
-        fields = ("temp", "humidity", "pressure", "wind", "gust", "rain", "rainrate")
+        fields = ("temp", "humidity", "pressure", "wind", "gust", "rain", "rainrate", "solar", "uv")
         for record in old.get("history", []):
             try:
                 dt = datetime.fromisoformat(record["time"].replace("Z", "+00:00"))
@@ -114,7 +116,9 @@ def main():
                         "wind": numeric(metrics.get("windSpeed")),
                         "gust": numeric(metrics.get("windGust")),
                         "rain": numeric(metrics.get("precipTotal")),
-                        "rainrate": numeric(metrics.get("precipRate"))
+                        "rainrate": numeric(metrics.get("precipRate")),
+                        "solar": numeric(item.get("solarRadiationHigh")),
+                        "uv": numeric(item.get("uvHigh"))
                     }
                     existing = history.get(stamp, {})
                     # Mantieni eventuali dati già validi se la risposta rapida è incompleta.
