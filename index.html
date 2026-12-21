@@ -267,6 +267,26 @@ footer{background:#eaf0eb;border-color:#d8e3dd;color:#59706c}
 .visit-icon{font-size:15px;color:#2c837c}
 .visit-counter img{display:block;width:116px;height:22px;border:0;border-radius:4px;object-fit:contain}
 @media(max-width:520px){.footer-inner{justify-content:center;text-align:center}.visit-counter{justify-content:center}}
+
+/* Solar radiation & UV — instrumentazione professionale */
+.solar-display,.uv-display{width:min(100%,210px);height:158px;display:flex;flex-direction:column;justify-content:center;align-items:center;margin:14px auto 1px}
+.solar-halo{width:128px;height:118px;display:grid;place-items:center;position:relative}
+.solar-halo::before{content:"";position:absolute;inset:15px 20px;background:#f6cb65;border-radius:50%;filter:blur(19px);opacity:.28}
+.solar-disc{width:82px;height:82px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#fff9dc,#efbb55);border:1px solid #e4c17e;box-shadow:inset 0 2px 6px #ffffffb3,0 6px 20px #c4973840;color:#a86f20;font-size:43px;position:relative}
+.solar-meter{width:100%;height:8px;background:#e8e8da;border-radius:20px;overflow:hidden;margin-top:1px}
+.solar-meter-fill{height:100%;width:0;background:linear-gradient(90deg,#f3d16f,#e8a43f,#d97833);border-radius:20px;transition:width .6s ease}
+.solar-scale,.uv-scale-labels{display:flex;width:100%;justify-content:space-between;font-size:10px;font-weight:750;color:#88938a;margin-top:7px}
+.uv-display{gap:7px}
+.uv-scale{display:flex;height:17px;width:100%;border-radius:10px;overflow:visible;position:relative;margin:14px 0 0;box-shadow:inset 0 0 0 1px #fff}
+.uv-band{height:14px;flex:1}
+.uv-band:first-child{border-radius:8px 0 0 8px}
+.uv-band:nth-last-of-type(2){border-radius:0 8px 8px 0}
+.uv-low{background:#5baf79}.uv-mid{background:#edcc53}.uv-high{background:#ef9949}.uv-vhigh{background:#dc635e}.uv-extreme{background:#9773b7}
+.uv-marker{position:absolute;left:0;top:-7px;width:3px;height:28px;background:#34474a;border:2px solid white;border-radius:4px;box-shadow:0 1px 5px #0005;transition:left .6s ease}
+.uv-symbol{display:grid;place-items:center;width:78px;height:78px;border:1px solid #dfd6e8;border-radius:50%;background:radial-gradient(circle at 30% 20%,#fff,#f3eff8);color:#8564a4;font-weight:900;font-size:30px;letter-spacing:1px;margin-top:6px;box-shadow:0 6px 15px #8b70b51b}
+.uv-instrument .gauge-reading,.solar-instrument .gauge-reading{margin-top:0}
+@media(max-width:520px){.solar-display,.uv-display{max-width:175px;height:148px}.solar-halo{transform:scale(.88)}}
+@media(prefers-reduced-motion:reduce){.solar-meter-fill,.uv-marker{transition:none}}
 </style></head>
 <body><header><div class="wrap nav"><a href="/" class="brand"><span class="brand-icon" aria-hidden="true">✦</span> Meteo<span>Bientina</span><small>OSSERVATORIO LOCALE</small></a><nav aria-label="Navigazione principale"><a href="#diretta">Dati live</a><a href="#grafici">Grafici</a><a href="#previsioni">Previsioni</a><a href="#webcam">Webcam</a><a href="#allerte">Allerte</a></nav><a class="header-live" href="#diretta"><span class="live-pulse"></span> Stazione IBIENT6</a></div></header>
 <main class="wrap">
@@ -375,6 +395,16 @@ footer{background:#eaf0eb;border-color:#d8e3dd;color:#59706c}
 </svg></div>
 <div class="gauge-reading"><span id="rainrate">—</span><span class="gauge-unit"> mm/h</span></div>
 <div class="inst-caption">Intensità corrente</div></article>
+<article class="card instrument-card solar-instrument" data-gauge="solar" style="--inst:#d49b37">
+<div class="inst-top"><span class="inst-icon" aria-hidden="true">☀️</span><div class="inst-heading">Radiazione solare</div><span class="inst-tag">SENSORE IBIENT6</span></div>
+<div class="solar-display" aria-hidden="true"><div class="solar-halo"><div class="solar-disc"><span>☀</span></div></div><div class="solar-meter"><div class="solar-meter-fill" id="solar-fill"></div></div><div class="solar-scale"><span>0</span><span>600</span><span>1200</span></div></div>
+<div class="gauge-reading"><span id="solar">—</span><span class="gauge-unit"> W/m²</span></div>
+<div class="inst-caption">Irraggiamento solare istantaneo</div></article>
+<article class="card instrument-card uv-instrument" data-gauge="uv" style="--inst:#9874b5">
+<div class="inst-top"><span class="inst-icon" aria-hidden="true">🔆</span><div class="inst-heading">Indice UV</div><span class="inst-tag">SENSORE IBIENT6</span></div>
+<div class="uv-display"><div class="uv-scale" aria-hidden="true"><span class="uv-band uv-low"></span><span class="uv-band uv-mid"></span><span class="uv-band uv-high"></span><span class="uv-band uv-vhigh"></span><span class="uv-band uv-extreme"></span><div class="uv-marker" id="uv-marker"></div></div><div class="uv-scale-labels" aria-hidden="true"><span>0</span><span>3</span><span>6</span><span>8</span><span>11+</span></div><div class="uv-symbol" aria-hidden="true">UV</div></div>
+<div class="gauge-reading"><span id="uv">—</span><span class="gauge-unit"> UV</span></div>
+<div class="inst-caption" id="uv-description">Indice non disponibile</div></article>
 </div><p class="gauge-disclaimer">Quadranti e scale sono indicatori visivi; non rappresentano soglie di pericolo o livelli di allerta. La bussola indica la provenienza del vento, se comunicata dalla stazione.</p></section>
 <section id="grafici"><div class="section-heading"><div><div class="section-kicker">02 / ANALISI DELLE RILEVAZIONI</div><h2>Grafici meteorologici</h2><p class="section-sub">Andamento e valori minimi/massimi delle osservazioni disponibili.</p></div><div class="graph-periods" role="group" aria-label="Periodo dei grafici"><button type="button" class="graph-period is-active" data-period="24" aria-pressed="true">24 ore</button><button type="button" class="graph-period" data-period="168" aria-pressed="false">7 giorni</button><button type="button" class="graph-period" data-period="720" aria-pressed="false">30 giorni</button></div></div>
 <p class="graph-coverage" id="graph-coverage" role="status">Caricamento delle rilevazioni disponibili…</p>
@@ -404,6 +434,8 @@ footer{background:#eaf0eb;border-color:#d8e3dd;color:#59706c}
 <div class="webcam-frame webcam-serra-frame" id="serra-frame"><div class="serra-standby" id="serra-standby"><span class="serra-standby-icon" aria-hidden="true">⛰️</span><strong>Webcam Monte Serra</strong><span>Carica l’anteprima quando vuoi, senza rallentare il sito.</span><button type="button" class="serra-load-btn" id="serra-load">Mostra webcam</button></div><iframe class="webcam-embed webcam-serra-embed" id="serra-embed" title="Webcam di Monte Serra da Cascina" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" scrolling="no" hidden></iframe></div>
 <p class="webcam-caption">Anteprima in diretta dal sito Meteo POP; disponibilità gestita dalla sorgente.</p>
 <a class="webcam-link" href="https://www.meteopop.it/stazione_meteo_cascina/view_webcam.php" target="_blank" rel="noopener">Apri webcam originale ↗</a></article>
+<div class="card chart-card" style="--graph-color:#d49b37" data-chart-card="solar"><div class="graph-header"><div><div class="metric-label">☀️ Radiazione solare · W/m²</div><div class="graph-summary" id="graph-summary-solar">In attesa dei dati</div></div><div class="graph-color-dot"></div></div><div class="chart-shell"><svg id="chart-solar" class="chart" viewBox="0 0 700 220" role="img" aria-label="Grafico della radiazione solare"></svg><div class="graph-tooltip" id="graph-tip-solar" hidden></div></div></div>
+<div class="card chart-card" style="--graph-color:#9874b5" data-chart-card="uv"><div class="graph-header"><div><div class="metric-label">🔆 Indice UV</div><div class="graph-summary" id="graph-summary-uv">In attesa dei dati</div></div><div class="graph-color-dot"></div></div><div class="chart-shell"><svg id="chart-uv" class="chart" viewBox="0 0 700 220" role="img" aria-label="Grafico dell'indice UV"></svg><div class="graph-tooltip" id="graph-tip-uv" hidden></div></div></div>
 </div></section>
 <section id="allerte"><h2>⚠️ Allerte ufficiali Toscana</h2>
 <div class="card">
@@ -425,7 +457,7 @@ function set(id,v,d=1){document.getElementById(id).textContent=number(v,d)}
 const finite=v=>typeof v==='number'&&Number.isFinite(v);
 // Navigazione delle serie temporali. Il Worker può fornire fino a 30 giorni di storico.
 let chartHistory=[], chartPeriod=24;
-const chartMeta={temp:{unit:'°C',digits:1},humidity:{unit:'%',digits:0},pressure:{unit:'hPa',digits:1},wind:{unit:'km/h',digits:1},rain:{unit:'mm',digits:1}};
+const chartMeta={temp:{unit:'°C',digits:1},humidity:{unit:'%',digits:0},pressure:{unit:'hPa',digits:1},wind:{unit:'km/h',digits:1},rain:{unit:'mm',digits:1},solar:{unit:'W/m²',digits:0},uv:{unit:'UV',digits:1}};
 const chartEscape=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function chartLabel(time,period){
  const d=new Date(time);
@@ -671,6 +703,21 @@ function drawGaugeMarks(card,min,max,key){
   }
  }
 }
+
+function updateSolarUV(data){
+ const solar=Number.isFinite(data.solar)?Math.max(0,data.solar):null;
+ const uv=Number.isFinite(data.uv)?Math.max(0,data.uv):null;
+ const fill=document.getElementById('solar-fill');
+ if(fill)fill.style.width=solar===null?'0%':Math.min(100,solar/1200*100)+'%';
+ const solarCard=document.querySelector('[data-gauge="solar"]');
+ if(solarCard)solarCard.setAttribute('aria-label',solar===null?'Radiazione solare non disponibile':'Radiazione solare '+number(solar,0)+' watt per metro quadrato');
+ const marker=document.getElementById('uv-marker');
+ if(marker){marker.style.left=uv===null?'0%':Math.min(100,uv/12*100)+'%';marker.style.opacity=uv===null?'0':'1';}
+ const desc=document.getElementById('uv-description');
+ if(desc)desc.textContent=uv===null?'Indice non disponibile':uv<3?'Basso':uv<6?'Moderato':uv<8?'Alto':uv<11?'Molto alto':'Estremo';
+ const uvCard=document.querySelector('[data-gauge="uv"]');
+ if(uvCard)uvCard.setAttribute('aria-label',uv===null?'Indice UV non disponibile':'Indice UV '+number(uv,1));
+}
 function updateGauges(data,history=[]){
  for(const [key,[min,max]] of Object.entries(gaugeScales)){
   const card=document.querySelector('[data-gauge="'+key+'"]');
@@ -739,7 +786,7 @@ async function loadWeather(){
 }
 loadWeather().then(({data,source})=>{
  const d=data.current;if(!d||!d.time)return;
- set('temp',d.temp);set('humidity',d.humidity,0);set('pressure',d.pressure);set('wind',d.wind);set('gust',d.gust);set('rain',d.rain);set('rainrate',d.rainrate);
+ set('temp',d.temp);set('humidity',d.humidity,0);set('pressure',d.pressure);set('wind',d.wind);set('gust',d.gust);set('rain',d.rain);set('rainrate',d.rainrate);set('solar',d.solar,0);set('uv',d.uv,1);updateSolarUV(d);
  updateGauges(d,data.history);
  document.getElementById('winddir').textContent='Direzione: '+(typeof d.winddir==='number'?d.winddir+'°':'—');
  const t=new Date(d.time),mins=(Date.now()-t.getTime())/60000;
