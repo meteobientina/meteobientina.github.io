@@ -653,6 +653,22 @@ function refreshWebcam(id,url){
 refreshWebcam('ponsacco-cam','https://www.iw5efr.it/webcam/ponsacco.jpg');
 refreshWebcam('pontedera-cam','https://www.meteoproject.it/ftp/webcam/pontedera/pontedera.jpg');
 // La sorgente delle mappe è il bollettino ufficiale CFR. Non viene dedotto alcun livello.
+// Data della giornata secondo l'emissione CFR; non confondere un bollettino vecchio con oggi.
+function alertMapDayLabel(emission,index){
+ const match=String(emission||'').toLowerCase().match(/(\d{1,2})\s+([a-zàèéìòù]+)\s+(\d{4})/);
+ const months={'gennaio':0,'febbraio':1,'marzo':2,'aprile':3,'maggio':4,'giugno':5,'luglio':6,'agosto':7,'settembre':8,'ottobre':9,'novembre':10,'dicembre':11};
+ const fallback=index===0?'Prima giornata':'Seconda giornata';
+ if(!match||months[match[2]]===undefined)return 'Mappa ufficiale · '+fallback.toLowerCase();
+ const emissionDate=new Date(Date.UTC(+match[3],months[match[2]],+match[1],12));
+ if(emissionDate.getUTCDate()!==+match[1]||emissionDate.getUTCMonth()!==months[match[2]])return 'Mappa ufficiale · '+fallback.toLowerCase();
+ const target=new Date(emissionDate.getTime()+index*86400000);
+ const dateLabel=target.toLocaleDateString('it-IT',{timeZone:'UTC',day:'numeric',month:'long'});
+ const nowKey=new Date().toLocaleDateString('en-CA',{timeZone:'Europe/Rome',year:'numeric',month:'2-digit',day:'2-digit'});
+ const targetKey=target.toLocaleDateString('en-CA',{timeZone:'UTC',year:'numeric',month:'2-digit',day:'2-digit'});
+ const tomorrow=new Date(Date.UTC(...nowKey.split('-').map((n,i)=>+n-(i===1?1:0)),12)+86400000).toLocaleDateString('en-CA',{timeZone:'UTC',year:'numeric',month:'2-digit',day:'2-digit'});
+ const relative=targetKey===nowKey?'Oggi':targetKey===tomorrow?'Domani':fallback;
+ return relative+' · '+dateLabel;
+}
 fetch('allerte.json?t='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('mancante');return r.json()}).then(a=>{
  const stamp=Date.parse(a.retrieved_at);
  if(!Number.isFinite(stamp)||!Array.isArray(a.maps)||a.maps.length!==2)throw Error('incompleto');
@@ -673,7 +689,7 @@ fetch('allerte.json?t='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw E
   img.onload=()=>{img.style.display='block';};
   img.src=u.href+(local?'?v='+encodeURIComponent(a.retrieved_at):'');
   document.getElementById('alert-link-'+i).href=a.source;
-  document.getElementById('alert-title-'+i).textContent=i===0?'Mappa ufficiale · prima giornata':'Mappa ufficiale · seconda giornata';
+  document.getElementById('alert-title-'+i).textContent=alertMapDayLabel(a.emission,i);
  });
  maps.hidden=false;
 }).catch(()=>{document.getElementById('alert-status').textContent='Bollettino non ancora sincronizzato: consulta il Centro Funzionale Regionale per gli avvisi in vigore.';});
