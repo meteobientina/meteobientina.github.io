@@ -9,7 +9,7 @@ const STATION = "IBIENT6";
 const STORE_KEY = "station:IBIENT6:rolling";
 const HISTORY_MS = 30 * 24 * 60 * 60 * 1000;
 const HIGH_RES_MS = 48 * 60 * 60 * 1000;
-const FIELDS = ["temp", "humidity", "pressure", "wind", "gust", "rain", "rainrate"];
+const FIELDS = ["temp", "humidity", "pressure", "wind", "gust", "rain", "rainrate", "solar", "uv"];
 const ALLOW_ORIGIN = "https://meteobientina.github.io";
 
 function numberOrNull(value) {
@@ -29,7 +29,9 @@ function fromWU(row) {
     gust: numberOrNull(m.windGust),
     winddir: numberOrNull(row.winddir),
     rain: numberOrNull(m.precipTotal),
-    rainrate: numberOrNull(m.precipRate)
+    rainrate: numberOrNull(m.precipRate),
+    solar: numberOrNull(row.solarRadiation),
+    uv: numberOrNull(row.uv)
   };
 }
 
