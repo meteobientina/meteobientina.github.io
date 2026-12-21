@@ -117,8 +117,8 @@ def main():
                         "gust": numeric(metrics.get("windGust")),
                         "rain": numeric(metrics.get("precipTotal")),
                         "rainrate": numeric(metrics.get("precipRate")),
-                        "solar": numeric(item.get("solarRadiationHigh")),
-                        "uv": numeric(item.get("uvHigh"))
+                        "solar": None,
+                        "uv": None
                     }
                     existing = history.get(stamp, {})
                     # Mantieni eventuali dati già validi se la risposta rapida è incompleta.
