@@ -1,353 +1,359 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <dati>
-<img_path><![CDATA[http://www.lamma.rete.toscana.it/previ/ita/xml/comuni_web/simboli_grandi/]]></img_path>
+<img_path><![CDATA[http://www.lamma.toscana.it/previ/ita/xml/comuni_web/simboli_grandi/]]></img_path>
 <comune>Bientina</comune>
 <IdLocation>bientina</IdLocation>
-<aggiornamento>22/12/2026 07:39</aggiornamento>
-<time_ms>1797921540000</time_ms>
-<almanacco><sole_sorge>07:49</sole_sorge><sole_tramonta>16:45</sole_tramonta><sole_altezza>22.86°</sole_altezza><ora_altezza>12:17</ora_altezza><luna_sorge>14:51</luna_sorge><luna_tramonta>06:07</luna_tramonta><fase/></almanacco>
+<aggiornamento>22/12/2026 13:40</aggiornamento>
+<time_ms>1797943200000</time_ms>
+<almanacco><sole_sorge>07:49</sole_sorge><sole_tramonta>16:45</sole_tramonta><sole_altezza>22.86°</sole_altezza><ora_altezza>12:17</ora_altezza><luna_sorge>14:51</luna_sorge><luna_tramonta>06:07</luna_tramonta><fase></fase></almanacco>
 <previsione idday="1" ora="giorno" datadescr="Martedì">
-	<simbolo descr="pioggia debole" image_name="pioggia_debole1.png" image_type="C"/>
-	<uv>1</uv>
-	<temp temp_type="min">6</temp>
-	<temp temp_type="max">10</temp>
-	<inversione>false</inversione>
-	<quota_neve></quota_neve>
-	<um>0</um>
-	<prob_rain></prob_rain>
-	<allerta image_name="nessuno.png" image_type="A" value="nessuno"/>
-	<rischio descr="idraulico" image_name="idraulico_nessuno.png" image_type="A" value="nessuno"/>
-	<rischio descr="idrogeologico" image_name="idrogeologico_nessuno.png" image_type="A" value="nessuno"/>
-	<rischio descr="temporali" image_name="temporali_nessuno.png" image_type="A" value="nessuno"/>
-	<rischio descr="vento" image_name="vento_nessuno.png" image_type="A" value="nessuno"/>
-	<rischio descr="neve" image_name="neve_nessuno.png" image_type="A" value="nessuno"/>
-	<rischio descr="ghiaccio" image_name="ghiaccio_nessuno.png" image_type="A" value="nessuno"/>
+    <simbolo descr="pioggia debole" image_name="pioggia_debole1.png" image_type="C"/>
+    <uv>1</uv>
+    <temp temp_type="min">6</temp>
+    <temp temp_type="max">11</temp>
+    <inversione>false</inversione>
+    <quota_neve></quota_neve>
+<prob_rain></prob_rain>
+    <um>0</um>
+    <allerta image_name="nessuno.png" image_type="A" value="nessuno"/>
+    <rischio descr="idraulico" image_name="idraulico_nessuno.png" image_type="A" value="nessuno"/>
+    <rischio descr="idrogeologico" image_name="idrogeologico_nessuno.png" image_type="A" value="nessuno"/>
+    <rischio descr="temporali" image_name="temporali_nessuno.png" image_type="A" value="nessuno"/>
+    <rischio descr="vento" image_name="vento_nessuno.png" image_type="A" value="nessuno"/>
+    <rischio descr="neve" image_name="neve_nessuno.png" image_type="A" value="nessuno"/>
+    <rischio descr="ghiaccio" image_name="ghiaccio_nessuno.png" image_type="A" value="nessuno"/>
 </previsione>
 <previsione idday="1" ora="mattina" datadescr="Martedì">
-	<simbolo descr="pioggia debole" image_name="pioggia_debole1.png" image_type="C"/>
-	<simbolo descr="variabile" image_name="vento_ass.png" image_type="W"/>
-	<uv>1</uv>
-	<temp temp_type="">8</temp>
-	<temp temp_type="perc">6</temp>
-	<inversione>false</inversione>
-	<quota_neve>1200</quota_neve>
-	<um>100</um>
-	<prob_rain>90</prob_rain>
+    <simbolo descr="pioggia debole" image_name="pioggia_debole1.png" image_type="C"/>
+    <simbolo descr="variabile" image_name="vento_ass.png" image_type="W"/>
+    <uv>1</uv>
+    <temp temp_type="">6</temp>
+    <temp temp_type="perc">6</temp>
+    <inversione>false</inversione>
+    <quota_neve>1200</quota_neve>
+    <um>100</um>
+    <prob_rain>90</prob_rain>
 </previsione>
 <previsione idday="1" ora="mattina2" datadescr="Martedì">
-	<simbolo descr="nuvoloso" image_name="nuvoloso.png" image_type="C"/>
-	<simbolo descr="variabile" image_name="vento_ass.png" image_type="W"/>
-	<uv>1</uv>
-	<temp temp_type="">7</temp>
-	<temp temp_type="perc">7</temp>
-	<inversione>false</inversione>
-	<quota_neve>1300</quota_neve>
-	<um>86</um>
-	<prob_rain>40</prob_rain>
+    <simbolo descr="nuvoloso" image_name="nuvoloso.png" image_type="C"/>
+    <simbolo descr="variabile" image_name="vento_ass.png" image_type="W"/>
+    <uv>1</uv>
+    <temp temp_type="">7</temp>
+    <temp temp_type="perc">7</temp>
+    <inversione>false</inversione>
+    <quota_neve>1300</quota_neve>
+    <um>86</um>
+    <prob_rain>40</prob_rain>
 </previsione>
 <previsione idday="1" ora="pomeriggio" datadescr="Martedì">
-	<simbolo descr="nuvoloso" image_name="nuvoloso.png" image_type="C"/>
-	<simbolo descr="variabile" image_name="vento_ass.png" image_type="W"/>
-	<uv>1</uv>
-	<temp temp_type="">10</temp>
-	<temp temp_type="perc">10</temp>
-	<inversione>false</inversione>
-	<quota_neve>1300</quota_neve>
-	<um>77</um>
-	<prob_rain>20</prob_rain>
+    <simbolo descr="nuvoloso" image_name="nuvoloso.png" image_type="C"/>
+    <simbolo descr="variabile" image_name="vento_ass.png" image_type="W"/>
+    <uv>1</uv>
+    <temp temp_type="">10</temp>
+    <temp temp_type="perc">11</temp>
+    <inversione>false</inversione>
+    <quota_neve>1300</quota_neve>
+    <um>77</um>
+    <prob_rain>20</prob_rain>
 </previsione>
 <previsione idday="1" ora="pomeriggio2" datadescr="Martedì">
-	<simbolo descr="poco nuvoloso" image_name="poco_nuvoloso.png" image_type="C"/>
-	<simbolo descr="variabile" image_name="vento_ass.png" image_type="W"/>
-	<uv>1</uv>
-	<temp temp_type="">7</temp>
-	<temp temp_type="perc">7</temp>
-	<inversione>false</inversione>
-	<quota_neve>1400</quota_neve>
-	<um>87</um>
-	<prob_rain>5</prob_rain>
+    <simbolo descr="poco nuvoloso" image_name="poco_nuvoloso.png" image_type="C"/>
+    <simbolo descr="variabile" image_name="vento_ass.png" image_type="W"/>
+    <uv>1</uv>
+    <temp temp_type="">9</temp>
+    <temp temp_type="perc">7</temp>
+    <inversione>false</inversione>
+    <quota_neve>1400</quota_neve>
+    <um>87</um>
+    <prob_rain>20</prob_rain>
 </previsione>
 <previsione idday="1" ora="sera" datadescr="Martedì">
-	<simbolo descr="poco nuvoloso" image_name="poco_nuvoloso_luna.png" image_type="C"/>
-	<simbolo descr="variabile" image_name="vento_ass.png" image_type="W"/>
-	<uv>1</uv>
-	<temp temp_type="">8</temp>
-	<temp temp_type="perc">8</temp>
-	<inversione>false</inversione>
-	<quota_neve>1500</quota_neve>
-	<um>89</um>
-	<prob_rain>5</prob_rain>
+    <simbolo descr="velato" image_name="stratificata2_luna.png" image_type="C"/>
+    <simbolo descr="variabile" image_name="vento_ass.png" image_type="W"/>
+    <uv>1</uv>
+    <temp temp_type="">8</temp>
+    <temp temp_type="perc">8</temp>
+    <inversione>false</inversione>
+    <quota_neve>1500</quota_neve>
+    <um>89</um>
+    <prob_rain>5</prob_rain>
 </previsione>
 <previsione idday="1" ora="sera2" datadescr="Martedì">
-	<simbolo descr="sereno" image_name="sereno_luna.png" image_type="C"/>
-	<simbolo descr="variabile" image_name="vento_ass.png" image_type="W"/>
-	<uv>1</uv>
-	<temp temp_type="">8</temp>
-	<temp temp_type="perc">8</temp>
-	<inversione>false</inversione>
-	<quota_neve>1600</quota_neve>
-	<um>91</um>
-	<prob_rain>5</prob_rain>
+    <simbolo descr="velato" image_name="stratificata2_luna.png" image_type="C"/>
+    <simbolo descr="E debole" image_name="vento_e_1.png" image_type="W"/>
+    <uv>1</uv>
+    <temp temp_type="">6</temp>
+    <temp temp_type="perc">4</temp>
+    <inversione>false</inversione>
+    <quota_neve>1600</quota_neve>
+    <um>91</um>
+    <prob_rain>5</prob_rain>
 </previsione>
 <previsione idday="2" ora="giorno" datadescr="Mercoledì">
-	<simbolo descr="velato" image_name="stratificata2.png" image_type="C"/>
-	<uv>1</uv>
-	<temp temp_type="min">2</temp>
-	<temp temp_type="max">12</temp>
-	<inversione>false</inversione>
-	<quota_neve></quota_neve>
-	<um>0</um>
-	<prob_rain></prob_rain>
-	<allerta image_name="NA.png" image_type="A" value="NA"/>
-	<rischio descr="idraulico" image_name="idraulico_NA.png" image_type="A" value="NA"/>
-	<rischio descr="idrogeologico" image_name="idrogeologico_NA.png" image_type="A" value="NA"/>
-	<rischio descr="temporali" image_name="temporali_NA.png" image_type="A" value="NA"/>
-	<rischio descr="vento" image_name="vento_NA.png" image_type="A" value="NA"/>
-	<rischio descr="neve" image_name="neve_NA.png" image_type="A" value="NA"/>
-	<rischio descr="ghiaccio" image_name="ghiaccio_NA.png" image_type="A" value="NA"/>
+    <simbolo descr="velato" image_name="stratificata2.png" image_type="C"/>
+    <uv>1</uv>
+    <temp temp_type="min">2</temp>
+    <temp temp_type="max">12</temp>
+    <inversione>false</inversione>
+    <quota_neve></quota_neve>
+<prob_rain></prob_rain>
+    <um>0</um>
+    <allerta image_name="nessuno.png" image_type="A" value="nessuno"/>
+    <rischio descr="idraulico" image_name="idraulico_nessuno.png" image_type="A" value="nessuno"/>
+    <rischio descr="idrogeologico" image_name="idrogeologico_nessuno.png" image_type="A" value="nessuno"/>
+    <rischio descr="temporali" image_name="temporali_nessuno.png" image_type="A" value="nessuno"/>
+    <rischio descr="vento" image_name="vento_nessuno.png" image_type="A" value="nessuno"/>
+    <rischio descr="neve" image_name="neve_nessuno.png" image_type="A" value="nessuno"/>
+    <rischio descr="ghiaccio" image_name="ghiaccio_nessuno.png" image_type="A" value="nessuno"/>
 </previsione>
 <previsione idday="2" ora="notte" datadescr="Mercoledì">
-	<simbolo descr="sereno" image_name="sereno_luna.png" image_type="C"/>
-	<simbolo descr="variabile" image_name="vento_ass.png" image_type="W"/>
-	<uv>1</uv>
-	<temp temp_type="">4</temp>
-	<temp temp_type="perc">4</temp>
-	<inversione>false</inversione>
-	<quota_neve>1500</quota_neve>
-	<um>99</um>
-	<prob_rain>5</prob_rain>
+    <simbolo descr="sereno" image_name="sereno_luna.png" image_type="C"/>
+    <simbolo descr="variabile" image_name="vento_ass.png" image_type="W"/>
+    <uv>1</uv>
+    <temp temp_type="">4</temp>
+    <temp temp_type="perc">4</temp>
+    <inversione>false</inversione>
+    <quota_neve>1500</quota_neve>
+    <um>99</um>
+    <prob_rain>5</prob_rain>
 </previsione>
 <previsione idday="2" ora="notte2" datadescr="Mercoledì">
-	<simbolo descr="sereno" image_name="sereno_luna.png" image_type="C"/>
-	<simbolo descr="variabile" image_name="vento_ass.png" image_type="W"/>
-	<uv>1</uv>
-	<temp temp_type="">3</temp>
-	<temp temp_type="perc">3</temp>
-	<inversione>false</inversione>
-	<quota_neve>1500</quota_neve>
-	<um>101</um>
-	<prob_rain>5</prob_rain>
+    <simbolo descr="sereno" image_name="sereno_luna.png" image_type="C"/>
+    <simbolo descr="variabile" image_name="vento_ass.png" image_type="W"/>
+    <uv>1</uv>
+    <temp temp_type="">3</temp>
+    <temp temp_type="perc">3</temp>
+    <inversione>false</inversione>
+    <quota_neve>1500</quota_neve>
+    <um>101</um>
+    <prob_rain>5</prob_rain>
 </previsione>
 <previsione idday="2" ora="mattina" datadescr="Mercoledì">
-	<simbolo descr="sereno" image_name="sereno.png" image_type="C"/>
-	<simbolo descr="variabile" image_name="vento_ass.png" image_type="W"/>
-	<uv>1</uv>
-	<temp temp_type="">2</temp>
-	<temp temp_type="perc">2</temp>
-	<inversione>false</inversione>
-	<quota_neve>1600</quota_neve>
-	<um>101</um>
-	<prob_rain>5</prob_rain>
+    <simbolo descr="foschia" image_name="foschia.png" image_type="C"/>
+    <simbolo descr="variabile" image_name="vento_ass.png" image_type="W"/>
+    <uv>1</uv>
+    <temp temp_type="">2</temp>
+    <temp temp_type="perc">2</temp>
+    <inversione>false</inversione>
+    <quota_neve>1600</quota_neve>
+    <um>101</um>
+    <prob_rain>5</prob_rain>
 </previsione>
 <previsione idday="2" ora="mattina2" datadescr="Mercoledì">
-	<simbolo descr="sereno" image_name="sereno.png" image_type="C"/>
-	<simbolo descr="variabile" image_name="vento_ass.png" image_type="W"/>
-	<uv>1</uv>
-	<temp temp_type="">8</temp>
-	<temp temp_type="perc">8</temp>
-	<inversione>false</inversione>
-	<quota_neve>1600</quota_neve>
-	<um>76</um>
-	<prob_rain>5</prob_rain>
+    <simbolo descr="sereno" image_name="sereno.png" image_type="C"/>
+    <simbolo descr="variabile" image_name="vento_ass.png" image_type="W"/>
+    <uv>1</uv>
+    <temp temp_type="">8</temp>
+    <temp temp_type="perc">8</temp>
+    <inversione>false</inversione>
+    <quota_neve>1600</quota_neve>
+    <um>76</um>
+    <prob_rain>5</prob_rain>
 </previsione>
 <previsione idday="2" ora="pomeriggio" datadescr="Mercoledì">
-	<simbolo descr="sereno" image_name="sereno.png" image_type="C"/>
-	<simbolo descr="variabile" image_name="vento_ass.png" image_type="W"/>
-	<uv>1</uv>
-	<temp temp_type="">12</temp>
-	<temp temp_type="perc">12</temp>
-	<inversione>false</inversione>
-	<quota_neve>1600</quota_neve>
-	<um>66</um>
-	<prob_rain>5</prob_rain>
+    <simbolo descr="sereno" image_name="sereno.png" image_type="C"/>
+    <simbolo descr="variabile" image_name="vento_ass.png" image_type="W"/>
+    <uv>1</uv>
+    <temp temp_type="">12</temp>
+    <temp temp_type="perc">12</temp>
+    <inversione>false</inversione>
+    <quota_neve>1600</quota_neve>
+    <um>66</um>
+    <prob_rain>5</prob_rain>
 </previsione>
 <previsione idday="2" ora="pomeriggio2" datadescr="Mercoledì">
-	<simbolo descr="velato" image_name="stratificata2.png" image_type="C"/>
-	<simbolo descr="variabile" image_name="vento_ass.png" image_type="W"/>
-	<uv>1</uv>
-	<temp temp_type="">7</temp>
-	<temp temp_type="perc">7</temp>
-	<inversione>false</inversione>
-	<quota_neve>1700</quota_neve>
-	<um>93</um>
-	<prob_rain>5</prob_rain>
+    <simbolo descr="velato" image_name="stratificata2.png" image_type="C"/>
+    <simbolo descr="variabile" image_name="vento_ass.png" image_type="W"/>
+    <uv>1</uv>
+    <temp temp_type="">7</temp>
+    <temp temp_type="perc">7</temp>
+    <inversione>false</inversione>
+    <quota_neve>1700</quota_neve>
+    <um>93</um>
+    <prob_rain>5</prob_rain>
 </previsione>
 <previsione idday="2" ora="sera" datadescr="Mercoledì">
-	<simbolo descr="sereno" image_name="sereno_luna.png" image_type="C"/>
-	<simbolo descr="variabile" image_name="vento_ass.png" image_type="W"/>
-	<uv>1</uv>
-	<temp temp_type="">4</temp>
-	<temp temp_type="perc">4</temp>
-	<inversione>false</inversione>
-	<quota_neve>1800</quota_neve>
-	<um>101</um>
-	<prob_rain>5</prob_rain>
+    <simbolo descr="sereno" image_name="sereno_luna.png" image_type="C"/>
+    <simbolo descr="variabile" image_name="vento_ass.png" image_type="W"/>
+    <uv>1</uv>
+    <temp temp_type="">4</temp>
+    <temp temp_type="perc">4</temp>
+    <inversione>false</inversione>
+    <quota_neve>1800</quota_neve>
+    <um>101</um>
+    <prob_rain>5</prob_rain>
 </previsione>
 <previsione idday="2" ora="sera2" datadescr="Mercoledì">
-	<simbolo descr="sereno" image_name="sereno_luna.png" image_type="C"/>
-	<simbolo descr="variabile" image_name="vento_ass.png" image_type="W"/>
-	<uv>1</uv>
-	<temp temp_type="">3</temp>
-	<temp temp_type="perc">3</temp>
-	<inversione>false</inversione>
-	<quota_neve>1800</quota_neve>
-	<um>100</um>
-	<prob_rain>5</prob_rain>
+    <simbolo descr="sereno" image_name="sereno_luna.png" image_type="C"/>
+    <simbolo descr="variabile" image_name="vento_ass.png" image_type="W"/>
+    <uv>1</uv>
+    <temp temp_type="">3</temp>
+    <temp temp_type="perc">3</temp>
+    <inversione>false</inversione>
+    <quota_neve>1800</quota_neve>
+    <um>100</um>
+    <prob_rain>5</prob_rain>
 </previsione>
 <previsione idday="3" ora="giorno" datadescr="Giovedì">
-	<simbolo descr="foschia" image_name="foschia.png" image_type="C"/>
-	<uv>1</uv>
-	<temp temp_type="min">0</temp>
-	<temp temp_type="max">9</temp>
-	<inversione>true</inversione>
-	<quota_neve></quota_neve>
-	<um>0</um>
-	<prob_rain></prob_rain>
+    <simbolo descr="foschia" image_name="foschia.png" image_type="C"/>
+    <uv>1</uv>
+    <temp temp_type="min">0</temp>
+    <temp temp_type="max">9</temp>
+    <inversione>true</inversione>
+    <quota_neve></quota_neve>
+<prob_rain></prob_rain>
+    <um>0</um>
 </previsione>
 <previsione idday="3" ora="notte" datadescr="Giovedì">
-	<simbolo descr="nuvoloso" image_name="nuvoloso_luna.png" image_type="C"/>
-	<simbolo descr="variabile" image_name="vento_ass.png" image_type="W"/>
-	<uv>1</uv>
-	<temp temp_type="">2</temp>
-	<temp temp_type="perc">2</temp>
-	<inversione>true</inversione>
-	<quota_neve>1800</quota_neve>
-	<um>100</um>
-	<prob_rain>10</prob_rain>
+    <simbolo descr="nuvoloso" image_name="nuvoloso_luna.png" image_type="C"/>
+    <simbolo descr="variabile" image_name="vento_ass.png" image_type="W"/>
+    <uv>1</uv>
+    <temp temp_type="">2</temp>
+    <temp temp_type="perc">2</temp>
+    <inversione>true</inversione>
+    <quota_neve>1800</quota_neve>
+    <um>100</um>
+    <prob_rain>10</prob_rain>
 </previsione>
 <previsione idday="3" ora="notte2" datadescr="Giovedì">
-	<simbolo descr="nuvoloso" image_name="nuvoloso_luna.png" image_type="C"/>
-	<simbolo descr="variabile" image_name="vento_ass.png" image_type="W"/>
-	<uv>1</uv>
-	<temp temp_type="">1</temp>
-	<temp temp_type="perc">1</temp>
-	<inversione>true</inversione>
-	<quota_neve>2100</quota_neve>
-	<um>98</um>
-	<prob_rain>10</prob_rain>
+    <simbolo descr="nuvoloso" image_name="nuvoloso_luna.png" image_type="C"/>
+    <simbolo descr="variabile" image_name="vento_ass.png" image_type="W"/>
+    <uv>1</uv>
+    <temp temp_type="">1</temp>
+    <temp temp_type="perc">1</temp>
+    <inversione>true</inversione>
+    <quota_neve>2100</quota_neve>
+    <um>98</um>
+    <prob_rain>10</prob_rain>
 </previsione>
 <previsione idday="3" ora="mattina" datadescr="Giovedì">
-	<simbolo descr="foschia" image_name="foschia.png" image_type="C"/>
-	<simbolo descr="variabile" image_name="vento_ass.png" image_type="W"/>
-	<uv>1</uv>
-	<temp temp_type="">0</temp>
-	<temp temp_type="perc">0</temp>
-	<inversione>true</inversione>
-	<quota_neve>2300</quota_neve>
-	<um>98</um>
-	<prob_rain>5</prob_rain>
+    <simbolo descr="foschia" image_name="foschia.png" image_type="C"/>
+    <simbolo descr="variabile" image_name="vento_ass.png" image_type="W"/>
+    <uv>1</uv>
+    <temp temp_type="">0</temp>
+    <temp temp_type="perc">0</temp>
+    <inversione>true</inversione>
+    <quota_neve>2300</quota_neve>
+    <um>98</um>
+    <prob_rain>5</prob_rain>
 </previsione>
 <previsione idday="3" ora="mattina2" datadescr="Giovedì">
-	<simbolo descr="sereno" image_name="sereno.png" image_type="C"/>
-	<simbolo descr="variabile" image_name="vento_ass.png" image_type="W"/>
-	<uv>1</uv>
-	<temp temp_type="">7</temp>
-	<temp temp_type="perc">7</temp>
-	<inversione>true</inversione>
-	<quota_neve>2500</quota_neve>
-	<um>71</um>
-	<prob_rain>5</prob_rain>
+    <simbolo descr="sereno" image_name="sereno.png" image_type="C"/>
+    <simbolo descr="variabile" image_name="vento_ass.png" image_type="W"/>
+    <uv>1</uv>
+    <temp temp_type="">7</temp>
+    <temp temp_type="perc">7</temp>
+    <inversione>true</inversione>
+    <quota_neve>2500</quota_neve>
+    <um>71</um>
+    <prob_rain>5</prob_rain>
 </previsione>
 <previsione idday="3" ora="pomeriggio" datadescr="Giovedì">
-	<simbolo descr="sereno" image_name="sereno.png" image_type="C"/>
-	<simbolo descr="variabile" image_name="vento_ass.png" image_type="W"/>
-	<uv>1</uv>
-	<temp temp_type="">9</temp>
-	<temp temp_type="perc">9</temp>
-	<inversione>true</inversione>
-	<quota_neve>2600</quota_neve>
-	<um>74</um>
-	<prob_rain>5</prob_rain>
+    <simbolo descr="sereno" image_name="sereno.png" image_type="C"/>
+    <simbolo descr="variabile" image_name="vento_ass.png" image_type="W"/>
+    <uv>1</uv>
+    <temp temp_type="">9</temp>
+    <temp temp_type="perc">9</temp>
+    <inversione>true</inversione>
+    <quota_neve>2600</quota_neve>
+    <um>74</um>
+    <prob_rain>5</prob_rain>
 </previsione>
 <previsione idday="3" ora="pomeriggio2" datadescr="Giovedì">
-	<simbolo descr="sereno" image_name="sereno.png" image_type="C"/>
-	<simbolo descr="variabile" image_name="vento_ass.png" image_type="W"/>
-	<uv>1</uv>
-	<temp temp_type="">7</temp>
-	<temp temp_type="perc">7</temp>
-	<inversione>true</inversione>
-	<quota_neve>2600</quota_neve>
-	<um>96</um>
-	<prob_rain>5</prob_rain>
+    <simbolo descr="sereno" image_name="sereno.png" image_type="C"/>
+    <simbolo descr="variabile" image_name="vento_ass.png" image_type="W"/>
+    <uv>1</uv>
+    <temp temp_type="">7</temp>
+    <temp temp_type="perc">7</temp>
+    <inversione>true</inversione>
+    <quota_neve>2600</quota_neve>
+    <um>96</um>
+    <prob_rain>5</prob_rain>
 </previsione>
 <previsione idday="3" ora="sera" datadescr="Giovedì">
-	<simbolo descr="velato" image_name="stratificata2_luna.png" image_type="C"/>
-	<simbolo descr="variabile" image_name="vento_ass.png" image_type="W"/>
-	<uv>1</uv>
-	<temp temp_type="">5</temp>
-	<temp temp_type="perc">5</temp>
-	<inversione>true</inversione>
-	<quota_neve>2600</quota_neve>
-	<um>97</um>
-	<prob_rain>5</prob_rain>
+    <simbolo descr="velato" image_name="stratificata2_luna.png" image_type="C"/>
+    <simbolo descr="variabile" image_name="vento_ass.png" image_type="W"/>
+    <uv>1</uv>
+    <temp temp_type="">5</temp>
+    <temp temp_type="perc">5</temp>
+    <inversione>true</inversione>
+    <quota_neve>2600</quota_neve>
+    <um>97</um>
+    <prob_rain>5</prob_rain>
 </previsione>
 <previsione idday="3" ora="sera2" datadescr="Giovedì">
-	<simbolo descr="nuvoloso" image_name="nuvoloso_luna.png" image_type="C"/>
-	<simbolo descr="variabile" image_name="vento_ass.png" image_type="W"/>
-	<uv>1</uv>
-	<temp temp_type="">4</temp>
-	<temp temp_type="perc">4</temp>
-	<inversione>true</inversione>
-	<quota_neve>2500</quota_neve>
-	<um>97</um>
-	<prob_rain>10</prob_rain>
+    <simbolo descr="nuvoloso" image_name="nuvoloso_luna.png" image_type="C"/>
+    <simbolo descr="variabile" image_name="vento_ass.png" image_type="W"/>
+    <uv>1</uv>
+    <temp temp_type="">4</temp>
+    <temp temp_type="perc">4</temp>
+    <inversione>true</inversione>
+    <quota_neve>2500</quota_neve>
+    <um>97</um>
+    <prob_rain>10</prob_rain>
 </previsione>
 <previsione idday="4" ora="giorno" datadescr="Venerdì">
-	<simbolo descr="coperto" image_name="coperto.png" image_type="C"/>
-	<temp temp_type="min">4</temp>
-	<temp temp_type="max">9</temp>
-	<inversione>true</inversione>
-	<quota_neve></quota_neve>
-	<um>0</um>
-	<prob_rain></prob_rain>
+    <simbolo descr="coperto" image_name="coperto.png" image_type="C"/>
+    <uv></uv>
+    <temp temp_type="min">4</temp>
+    <temp temp_type="max">9</temp>
+    <inversione>true</inversione>
+    <quota_neve></quota_neve>
+<prob_rain></prob_rain>
+    <um>0</um>
 </previsione>
 <previsione idday="4" ora="mattina" datadescr="Venerdì">
-	<simbolo descr="coperto" image_name="coperto.png" image_type="C"/>
-	<simbolo descr="variabile" image_name="vento_ass.png" image_type="W"/>
-	<temp temp_type="">4</temp>
-	<temp temp_type="perc">4</temp>
-	<inversione>true</inversione>
-	<quota_neve>2500</quota_neve>
-	<um>99</um>
-	<prob_rain>20</prob_rain>
+    <simbolo descr="coperto" image_name="coperto.png" image_type="C"/>
+    <simbolo descr="variabile" image_name="vento_ass.png" image_type="W"/>
+    <uv></uv>
+    <temp temp_type="">4</temp>
+    <temp temp_type="perc">4</temp>
+    <inversione>true</inversione>
+    <quota_neve>2500</quota_neve>
+    <um>99</um>
+    <prob_rain>20</prob_rain>
 </previsione>
 <previsione idday="4" ora="pomeriggio" datadescr="Venerdì">
-	<simbolo descr="poco nuvoloso" image_name="poco_nuvoloso.png" image_type="C"/>
-	<simbolo descr="variabile" image_name="vento_ass.png" image_type="W"/>
-	<temp temp_type="">9</temp>
-	<temp temp_type="perc">9</temp>
-	<inversione>true</inversione>
-	<quota_neve>2400</quota_neve>
-	<um>68</um>
-	<prob_rain>5</prob_rain>
+    <simbolo descr="poco nuvoloso" image_name="poco_nuvoloso.png" image_type="C"/>
+    <simbolo descr="variabile" image_name="vento_ass.png" image_type="W"/>
+    <uv></uv>
+    <temp temp_type="">9</temp>
+    <temp temp_type="perc">9</temp>
+    <inversione>true</inversione>
+    <quota_neve>2400</quota_neve>
+    <um>68</um>
+    <prob_rain>5</prob_rain>
 </previsione>
 <previsione idday="5" ora="giorno" datadescr="Sabato">
-	<simbolo descr="nuvoloso" image_name="nuvoloso.png" image_type="C"/>
-	<temp temp_type="min">2</temp>
-	<temp temp_type="max">11</temp>
-	<inversione>true</inversione>
-	<quota_neve></quota_neve>
-	<um>0</um>
-	<prob_rain></prob_rain>
+    <simbolo descr="nuvoloso" image_name="nuvoloso.png" image_type="C"/>
+    <uv></uv>
+    <temp temp_type="min">2</temp>
+    <temp temp_type="max">11</temp>
+    <inversione>true</inversione>
+<prob_rain></prob_rain>
+    <quota_neve></quota_neve>
+    <um>0</um>
 </previsione>
 <previsione idday="5" ora="mattina" datadescr="Sabato">
-	<simbolo descr="nuvoloso" image_name="nuvoloso.png" image_type="C"/>
-	<simbolo descr="variabile" image_name="vento_ass.png" image_type="W"/>
-	<temp temp_type="">2</temp>
-	<temp temp_type="perc">2</temp>
-	<inversione>true</inversione>
-	<quota_neve>2500</quota_neve>
-	<um>99</um>
-	<prob_rain>10</prob_rain>
+    <simbolo descr="nuvoloso" image_name="nuvoloso.png" image_type="C"/>
+    <simbolo descr="variabile" image_name="vento_ass.png" image_type="W"/>
+    <uv></uv>
+    <temp temp_type="">2</temp>
+    <temp temp_type="perc">2</temp>
+    <inversione>true</inversione>
+    <quota_neve>2500</quota_neve>
+    <um>99</um>
+    <prob_rain>10</prob_rain>
 </previsione>
 <previsione idday="5" ora="pomeriggio" datadescr="Sabato">
-	<simbolo descr="sereno" image_name="sereno.png" image_type="C"/>
-	<simbolo descr="variabile" image_name="vento_ass.png" image_type="W"/>
-	<temp temp_type="">11</temp>
-	<temp temp_type="perc">11</temp>
-	<inversione>true</inversione>
-	<quota_neve>2500</quota_neve>
-	<um>65</um>
-	<prob_rain>5</prob_rain>
+    <simbolo descr="sereno" image_name="sereno.png" image_type="C"/>
+    <simbolo descr="variabile" image_name="vento_ass.png" image_type="W"/>
+    <uv></uv>
+    <temp temp_type="">11</temp>
+    <temp temp_type="perc">11</temp>
+    <inversione>true</inversione>
+    <quota_neve>2500</quota_neve>
+    <um>65</um>
+    <prob_rain>5</prob_rain>
 </previsione>
 </dati>
