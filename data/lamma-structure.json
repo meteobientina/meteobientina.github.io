@@ -1,16 +1,16 @@
 {
   "source": "https://www.lamma.toscana.it/previ/ita/xml/comuni_web/dati/bientina.xml",
-  "retrieved_at": "2026-12-22T16:00:02.107683+00:00",
+  "retrieved_at": "2026-12-23T09:02:12.242219+00:00",
   "root_tag": "dati",
   "tags": {
     "temp": 62,
     "simbolo": 57,
     "previsione": 31,
-    "uv": 31,
     "inversione": 31,
     "quota_neve": 31,
-    "prob_rain": 31,
     "um": 31,
+    "prob_rain": 31,
+    "uv": 25,
     "rischio": 12,
     "allerta": 2,
     "dati": 1,
@@ -60,5 +60,5 @@
     "previsione",
     "previsione"
   ],
-  "size_bytes": 14431
+  "size_bytes": 13417
 }
