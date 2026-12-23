@@ -1,31 +1,19 @@
 {
   "station": "IBIENT6",
   "current": {
-    "time": "2026-12-23T18:04:49Z",
-    "temp": 6.8,
-    "humidity": 90.0,
+    "time": "2026-12-23T18:55:12Z",
+    "temp": 6.4,
+    "humidity": 92.0,
     "pressure": 1013.88,
     "wind": 0.0,
     "gust": 0.0,
-    "winddir": 89.0,
+    "winddir": 91.0,
     "rain": 0.0,
     "rainrate": 0.0,
     "solar": 0.0,
     "uv": 0.0
   },
   "history": [
-    {
-      "time": "2026-12-21T18:48:06Z",
-      "temp": 8.3,
-      "humidity": 94.0,
-      "pressure": 996.95,
-      "wind": 0.0,
-      "gust": 0.0,
-      "rain": 5.33,
-      "rainrate": 0.0,
-      "solar": 0.0,
-      "uv": 0.0
-    },
     {
       "time": "2026-12-21T19:31:39Z",
       "temp": 7.9,
@@ -5682,6 +5670,18 @@
       "time": "2026-12-23T18:04:49Z",
       "temp": 6.8,
       "humidity": 90.0,
+      "pressure": 1013.88,
+      "wind": 0.0,
+      "gust": 0.0,
+      "rain": 0.0,
+      "rainrate": 0.0,
+      "solar": 0.0,
+      "uv": 0.0
+    },
+    {
+      "time": "2026-12-23T18:55:12Z",
+      "temp": 6.4,
+      "humidity": 92.0,
       "pressure": 1013.88,
       "wind": 0.0,
       "gust": 0.0,
