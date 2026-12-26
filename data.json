@@ -1,103 +1,19 @@
 {
   "station": "IBIENT6",
   "current": {
-    "time": "2026-12-26T13:57:42Z",
-    "temp": 13.9,
-    "humidity": 57.0,
+    "time": "2026-12-26T14:33:26Z",
+    "temp": 14.0,
+    "humidity": 56.0,
     "pressure": 1021.0,
     "wind": 0.0,
     "gust": 0.0,
-    "winddir": 90.0,
+    "winddir": 64.0,
     "rain": 0.0,
     "rainrate": 0.0,
-    "solar": 5.8,
+    "solar": 4.9,
     "uv": 0.0
   },
   "history": [
-    {
-      "time": "2026-12-24T13:58:58Z",
-      "temp": null,
-      "humidity": null,
-      "pressure": null,
-      "wind": null,
-      "gust": null,
-      "rain": 0.0,
-      "rainrate": 0.0,
-      "solar": null,
-      "uv": null
-    },
-    {
-      "time": "2026-12-24T14:04:34Z",
-      "temp": null,
-      "humidity": null,
-      "pressure": null,
-      "wind": null,
-      "gust": null,
-      "rain": 0.0,
-      "rainrate": 0.0,
-      "solar": null,
-      "uv": null
-    },
-    {
-      "time": "2026-12-24T14:09:00Z",
-      "temp": null,
-      "humidity": null,
-      "pressure": null,
-      "wind": null,
-      "gust": null,
-      "rain": 0.0,
-      "rainrate": 0.0,
-      "solar": null,
-      "uv": null
-    },
-    {
-      "time": "2026-12-24T14:14:36Z",
-      "temp": null,
-      "humidity": null,
-      "pressure": null,
-      "wind": null,
-      "gust": null,
-      "rain": 0.0,
-      "rainrate": 0.0,
-      "solar": null,
-      "uv": null
-    },
-    {
-      "time": "2026-12-24T14:19:02Z",
-      "temp": null,
-      "humidity": null,
-      "pressure": null,
-      "wind": null,
-      "gust": null,
-      "rain": 0.0,
-      "rainrate": 0.0,
-      "solar": null,
-      "uv": null
-    },
-    {
-      "time": "2026-12-24T14:24:38Z",
-      "temp": null,
-      "humidity": null,
-      "pressure": null,
-      "wind": null,
-      "gust": null,
-      "rain": 0.0,
-      "rainrate": 0.0,
-      "solar": null,
-      "uv": null
-    },
-    {
-      "time": "2026-12-24T14:29:04Z",
-      "temp": null,
-      "humidity": null,
-      "pressure": null,
-      "wind": null,
-      "gust": null,
-      "rain": 0.0,
-      "rainrate": 0.0,
-      "solar": null,
-      "uv": null
-    },
     {
       "time": "2026-12-24T14:34:36Z",
       "temp": null,
@@ -6696,6 +6612,18 @@
       "rain": 0.0,
       "rainrate": 0.0,
       "solar": 5.8,
+      "uv": 0.0
+    },
+    {
+      "time": "2026-12-26T14:33:26Z",
+      "temp": 14.0,
+      "humidity": 56.0,
+      "pressure": 1021.0,
+      "wind": 0.0,
+      "gust": 0.0,
+      "rain": 0.0,
+      "rainrate": 0.0,
+      "solar": 4.9,
       "uv": 0.0
     }
   ],
