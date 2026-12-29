@@ -1,6 +1,6 @@
 {
   "source": "https://www.lamma.toscana.it/previ/ita/xml/comuni_web/dati/bientina.xml",
-  "retrieved_at": "2026-12-28T19:07:42.282978+00:00",
+  "retrieved_at": "2026-12-29T16:34:47.906025+00:00",
   "root_tag": "dati",
   "tags": {
     "temp": 62,
@@ -60,5 +60,5 @@
     "previsione",
     "previsione"
   ],
-  "size_bytes": 14495
+  "size_bytes": 14695
 }
