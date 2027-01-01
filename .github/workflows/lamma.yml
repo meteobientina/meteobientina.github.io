@@ -1,7 +1,7 @@
 name: Recupera previsioni XML LaMMA Bientina
 on:
   schedule:
-    - cron: "20 8,15 * * *"
+    - cron: "20,50 8-20 * * *"
   workflow_dispatch:
 permissions:
   contents: write
@@ -18,9 +18,36 @@ jobs:
         uses: actions/setup-python@v6
         with:
           python-version: "3.12"
+      - name: Controlla se serve un aggiornamento
+        id: controllo
+        env:
+          SCHEDULED: ${{ github.event_name == 'schedule' }}
+        run: |
+          python - <<'PY'
+          import json, os
+          from datetime import datetime, timezone
+          from pathlib import Path
+          now = datetime.now(timezone.utc)
+          slot = now.replace(hour=15 if now.hour >= 15 else 8, minute=20, second=0, microsecond=0)
+          if now < slot and now.hour == 15:
+              slot = slot.replace(hour=8)
+          skip = False
+          if os.environ.get("SCHEDULED") == "true":
+              try:
+                  stamp = datetime.fromisoformat(json.loads(Path("data/lamma-structure.json").read_text())["retrieved_at"])
+                  skip = Path("data/lamma-bientina.xml").is_file() and stamp >= slot
+              except (OSError, ValueError, KeyError, TypeError):
+                  pass
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              print(f"skip={'true' if skip else 'false'}", file=out)
+          if skip:
+              print("XML già acquisito nella fascia corrente.")
+          PY
       - name: Scarica XML ufficiale Bientina
+        if: steps.controllo.outputs.skip != 'true'
         run: python scripts/fetch_lamma.py
       - name: Archivia XML e struttura
+        if: steps.controllo.outputs.skip != 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
